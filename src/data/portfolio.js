@@ -40,14 +40,6 @@ export const stats = [
 
 export const experience = [
   {
-    role: "Associate Software Engineer",
-    company: "Airentosoft (Pvt) Ltd",
-    period: "Jun 2026 – Dec 2026",
-    duration: "6 months",
-    points: [],
-    tags: [],
-  },
-  {
     role: "Software Engineer Intern",
     company: "Airentosoft (Pvt) Ltd",
     period: "Dec 2025 – May 2026",
