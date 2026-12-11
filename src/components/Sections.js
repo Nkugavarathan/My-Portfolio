@@ -71,18 +71,22 @@ export function Experience() {
                   <span className="muted"> · {job.duration}</span>
                 </div>
               </div>
-              <ul className="job-points">
-                {job.points.map((p) => (
-                  <li key={p}>
-                    <Rich text={p} />
-                  </li>
-                ))}
-              </ul>
-              <div className="chip-row">
-                {job.tags.map((t) => (
-                  <Chip key={t}>{t}</Chip>
-                ))}
-              </div>
+              {job.points?.length > 0 && (
+                <ul className="job-points">
+                  {job.points.map((p) => (
+                    <li key={p}>
+                      <Rich text={p} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {job.tags?.length > 0 && (
+                <div className="chip-row">
+                  {job.tags.map((t) => (
+                    <Chip key={t}>{t}</Chip>
+                  ))}
+                </div>
+              )}
             </div>
           </Reveal>
         ))}
