@@ -5,6 +5,7 @@ import { FaWhatsapp } from "react-icons/fa"
 import { SiHackerrank, SiMedium } from "react-icons/si"
 import { CvButton, Rich } from "./ui"
 import { profile, stats } from "../data/portfolio"
+import Stone from "./Stone"
 import photo from "../Assets/profile-cutout.png"
 
 const fade = (delay) => ({
@@ -107,18 +108,7 @@ function Hero() {
         </div>
 
         <div className="portrait">
-          <svg className="contours" viewBox="0 0 540 540" aria-hidden="true">
-            {Array.from({ length: 26 }, (_, i) => (
-              <ellipse
-                key={i}
-                cx="270"
-                cy="270"
-                rx={254 - i * 3}
-                ry={152 + i * 3}
-                transform={`rotate(${i * 4 - 50} 270 270)`}
-              />
-            ))}
-          </svg>
+          <Stone />
           <img src={photo} alt={profile.name} />
         </div>
       </div>

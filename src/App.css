@@ -591,31 +591,21 @@ ul {
   pointer-events: none;
 }
 
-.portrait::before {
-  content: "";
+.stone {
   position: absolute;
-  inset: 12% 8% auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 42% 20%, #fff9, #f5efff40 60%, transparent);
+  width: 115%;
+  left: -7.5%;
+  top: -2%;
+  pointer-events: none;
 }
-[data-theme="dark"] .portrait::before {
-  background: radial-gradient(circle at 42% 20%, #9282ff85, #665bc030 60%, transparent);
+
+.stone:not(.ready) {
+  width: 92%;
+  left: 4%;
+  top: 9%;
+  border-radius: 43% 57% 65% 35% / 56% 38% 62% 44%;
+  background: radial-gradient(circle at 30% 22%, #bab7cb, #47435f 48%, #211d36 72%, #7369ae);
 }
-.contours {
-  position: absolute;
-  width: 110%;
-  left: -5%;
-  top: 0;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: .85;
-  opacity: .45;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .contours { animation: contour-turn 52s linear infinite; }
-}
-@keyframes contour-turn { to { transform: rotate(360deg); } }
 
 .hero-meta .social-row {
   gap: clamp(6px, 1.6vw, 10px);
