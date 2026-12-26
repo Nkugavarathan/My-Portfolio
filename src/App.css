@@ -61,3 +61,4 @@ summary:after{content:"+";font-size:32px;text-align:center;transition:.25s}.proj
 .tech-grid,.tech-tile{display:flex;align-items:center;gap:9px 18px;flex-wrap:wrap}.tech-tile{gap:6px;font-size:15px}.tech-icon{font-size:20px;border-radius:4px}
 .github-card{margin-top:64px;border-top:1px solid var(--line);padding-top:28px}.github-calendar{overflow:auto;padding-bottom:10px}.github-calendar>div{margin:auto}
 .highlights-grid,.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px 6%}.wide{grid-column:1/-1}
+.list-card li{border-top:1px solid var(--line);padding:18px 0;font-size:18px}.list-card:not(.wide) li{display:flex;gap:15px}.list-card:not(.wide) li:before{content:"✳";color:var(--hot);font-size:22px}
