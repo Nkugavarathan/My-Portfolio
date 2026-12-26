@@ -1,4 +1,14 @@
-import {FiFilm,FiShoppingCart,FiLayers,FiMap,FiActivity,FiShoppingBag,FiBriefcase,FiMessageSquare,FiTag} from "react-icons/fi"
+import {
+  FiFilm,
+  FiShoppingCart,
+  FiLayers,
+  FiMap,
+  FiActivity,
+  FiShoppingBag,
+  FiBriefcase,
+  FiMessageSquare,
+  FiTag,
+} from "react-icons/fi"
 import React, { useState } from "react"
 import GitHubCalendar from "react-github-calendar"
 import {
@@ -6,7 +16,6 @@ import {
   FiAward,
   FiBookOpen,
   FiCheckCircle,
-
   FiGithub,
   FiPlay,
   FiUsers,
@@ -30,8 +39,15 @@ import { useTheme } from "../theme"
 export function About() {
   return (
     <Section id="about" eyebrow="01" title="About me">
-      <div className="stats">{stats.map(stat=><div key={stat.label}><b>{stat.value}</b>{stat.label}</div>)}</div>
-<div className="about-grid">
+      <div className="stats">
+        {stats.map((stat) => (
+          <div key={stat.label}>
+            <b>{stat.value}</b>
+            {stat.label}
+          </div>
+        ))}
+      </div>
+      <div className="about-grid">
         <Reveal className="about-text">
           {profile.summary.map((p) => (
             <p key={p}>
@@ -120,75 +136,154 @@ function ProjectLinks({ project }) {
   )
 }
 
-
-const symbols=[FiFilm,FiShoppingCart,FiLayers,FiMap,FiActivity,FiShoppingBag,FiBriefcase,FiMessageSquare,FiTag]
-export function Projects(){
- return <Section id="projects" eyebrow="03" title="Selected projects">
- {projects.map((project,i)=><details className="project" key={project.title} open={i===0}>
- <summary><span className="mono">{String(i+1).padStart(2,"0")}</span><span className="symbol">{React.createElement(symbols[i] || FiLayers)}</span><strong>{project.title}</strong><span>{project.subtitle}</span></summary>
- <div className="case">
- <p><Rich text={project.description}/></p>
- {project.highlight && <p><Rich text={project.highlight}/></p>}
- <div className="chip-row">{project.tech.map(t=><Chip key={t}>{t}</Chip>)}</div>
- <ProjectLinks project={project}/>
- </div></details>)}
- </Section>
+const symbols = [
+  FiFilm,
+  FiShoppingCart,
+  FiLayers,
+  FiMap,
+  FiActivity,
+  FiShoppingBag,
+  FiBriefcase,
+  FiMessageSquare,
+  FiTag,
+]
+export function Projects() {
+  return (
+    <Section id="projects" eyebrow="03" title="Selected projects">
+      {projects.map((project, i) => (
+        <details className="project" key={project.title} open={i === 0}>
+          <summary>
+            <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+            <span className="symbol">
+              {React.createElement(symbols[i] || FiLayers)}
+            </span>
+            <strong>{project.title}</strong>
+            <span>{project.subtitle}</span>
+          </summary>
+          <div className="case">
+            <p>
+              <Rich text={project.description} />
+            </p>
+            {project.highlight && (
+              <p>
+                <Rich text={project.highlight} />
+              </p>
+            )}
+            <div className="chip-row">
+              {project.tech.map((t) => (
+                <Chip key={t}>{t}</Chip>
+              ))}
+            </div>
+            <ProjectLinks project={project} />
+          </div>
+        </details>
+      ))}
+    </Section>
+  )
 }
 const calendarThemes = {
-  dark: { level0: "#1a2233", level1: "#1e2f6b", level2: "#2c4bb0", level3: "#4a74f2", level4: "#9db8ff" },
-  light: { level0: "#e8ebf2", level1: "#bfcffb", level2: "#86a5f5", level3: "#4a74f2", level4: "#2447b8" },
+  dark: {
+    level0: "#1a2233",
+    level1: "#1e2f6b",
+    level2: "#2c4bb0",
+    level3: "#4a74f2",
+    level4: "#9db8ff",
+  },
+  light: {
+    level0: "#e8ebf2",
+    level1: "#bfcffb",
+    level2: "#86a5f5",
+    level3: "#4a74f2",
+    level4: "#2447b8",
+  },
 }
 
-
-function Orbit(){
- const [paused,setPaused]=useState(false)
-return <div className={paused?"orbit paused":"orbit"}>
- <button aria-label={paused?"Play orbit":"Pause orbit"} onClick={()=>setPaused(!paused)}>{paused?"▶":"Ⅱ"}</button>
- {[["Java","React","MySQL","Docker"],["Spring Boot","Git","PostgreSQL","Next.js","MongoDB","JavaScript","Figma","PHP"]].map((ring,index)=>
- <div className="ring" key={index} aria-hidden="true">
- {ring.map((name,i)=>{
- const [Icon,color]=techIcons[name]
- const angle=i*2*Math.PI/ring.length
- return <span key={name} style={{left:50+50*Math.cos(angle)+"%",top:50+50*Math.sin(angle)+"%", "--brand":color}} title={name}><Icon/></span>
- })}
- </div>)}
- </div>
+function Orbit() {
+  const [paused, setPaused] = useState(false)
+  return (
+    <div className={paused ? "orbit paused" : "orbit"}>
+      <button
+        aria-label={paused ? "Play orbit" : "Pause orbit"}
+        onClick={() => setPaused(!paused)}
+      >
+        {paused ? "▶" : "Ⅱ"}
+      </button>
+      {[
+        ["Java", "React", "MySQL", "Docker"],
+        [
+          "Spring Boot",
+          "Git",
+          "PostgreSQL",
+          "Next.js",
+          "MongoDB",
+          "JavaScript",
+          "Figma",
+          "PHP",
+        ],
+      ].map((ring, index) => (
+        <div className="ring" key={index} aria-hidden="true">
+          {ring.map((name, i) => {
+            const [Icon, color] = techIcons[name]
+            const angle = (i * 2 * Math.PI) / ring.length
+            return (
+              <span
+                key={name}
+                style={{
+                  left: 50 + 50 * Math.cos(angle) + "%",
+                  top: 50 + 50 * Math.sin(angle) + "%",
+                  "--brand": color,
+                }}
+                title={name}
+              >
+                <Icon />
+              </span>
+            )
+          })}
+        </div>
+      ))}
+    </div>
+  )
 }
 export function Skills() {
   const { theme } = useTheme()
   return (
     <Section id="skills" eyebrow="04" title="Skills & tools">
-      <div className="stack"><Orbit/><div className="card skills-panel">
-        {skills.map((s) => (
-          <Reveal key={s.group} className="skill-row">
-            <h3 className="skill-group">{s.group}</h3>
-            <ul className="tech-grid">
-              {s.items.map((item) => {
-                const entry = techIcons[item]
-                const Icon = entry && entry[0]
-                return (
-                  <li
-                    key={item}
-                    className={`tech-tile ${Icon ? "" : "text-only"}`}
-                    style={entry ? { "--brand": entry[1] } : undefined}
-                  >
-                    {Icon && <Icon aria-hidden="true" className="tech-icon" />}
-                    <span>{item}</span>
-                  </li>
-                )
-              })}
-            </ul>
+      <div className="stack">
+        <Orbit />
+        <div className="card skills-panel">
+          {skills.map((s) => (
+            <Reveal key={s.group} className="skill-row">
+              <h3 className="skill-group">{s.group}</h3>
+              <ul className="tech-grid">
+                {s.items.map((item) => {
+                  const entry = techIcons[item]
+                  const Icon = entry && entry[0]
+                  return (
+                    <li
+                      key={item}
+                      className={`tech-tile ${Icon ? "" : "text-only"}`}
+                      style={entry ? { "--brand": entry[1] } : undefined}
+                    >
+                      {Icon && (
+                        <Icon aria-hidden="true" className="tech-icon" />
+                      )}
+                      <span>{item}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </Reveal>
+          ))}
+          <Reveal className="skill-row">
+            <h3 className="skill-group">Practices</h3>
+            <p className="practices">{practices.join("  ·  ")}</p>
           </Reveal>
-        ))}
-        <Reveal className="skill-row">
-          <h3 className="skill-group">Practices</h3>
-          <p className="practices">{practices.join("  ·  ")}</p>
-        </Reveal>
+        </div>
       </div>
-
-      </div><Reveal className="card github-card">
+      <Reveal className="card github-card">
         <h3 className="card-label">
-          <FiGithub aria-hidden="true" /> <a href={profile.socials.github}>GitHub contributions ↗</a>
+          <FiGithub aria-hidden="true" />{" "}
+          <a href={profile.socials.github}>GitHub contributions ↗</a>
         </h3>
         <div className="github-calendar">
           <GitHubCalendar
