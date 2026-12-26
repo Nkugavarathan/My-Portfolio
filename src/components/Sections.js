@@ -7,6 +7,7 @@ import {
   FiCheckCircle,
   FiChevronDown,
   FiGithub,
+  FiPause,
   FiPlay,
   FiUsers,
 } from "react-icons/fi"
@@ -199,52 +200,51 @@ const calendarThemes = {
   light: { level0: "#e8ebf2", level1: "#bfcffb", level2: "#86a5f5", level3: "#4a74f2", level4: "#2447b8" },
 }
 
+
+const tracks = [
+  ["Java", "React", "MySQL", "Docker"],
+  ["Spring Boot", "Git", "PostgreSQL", "Next.js", "MongoDB", "JavaScript", "Figma", "PHP"],
+]
+
 function Orbit() {
   const [paused, setPaused] = useState(false)
   return (
     <div className={paused ? "orbit paused" : "orbit"}>
+      <div className="orbit-stage" aria-hidden="true">
+        <img className="orbit-core" src={process.env.PUBLIC_URL + "/nk.svg"} alt="" />
+        {tracks.map((ring, index) => (
+          <div className="ring" key={index}>
+            {ring.map((name, i) => {
+              const [Icon, color] = techIcons[name]
+              return (
+                <div
+                  className="planet"
+                  key={name}
+                  style={{
+                    "--position": ((i + 0.5) * 100) / ring.length + "%",
+                    "--brand": color,
+                  }}
+                >
+                  <Icon />
+                  <span>{name}</span>
+                </div>
+              )
+            })}
+          </div>
+        ))}
+      </div>
       <button
+        type="button"
         aria-label={paused ? "Play orbit" : "Pause orbit"}
         onClick={() => setPaused(!paused)}
       >
-        {paused ? "▶" : "Ⅱ"}
+        {paused ? <FiPlay /> : <FiPause />}
+        {paused ? "Play" : "Pause"}
       </button>
-      {[
-        ["Java", "React", "MySQL", "Docker"],
-        [
-          "Spring Boot",
-          "Git",
-          "PostgreSQL",
-          "Next.js",
-          "MongoDB",
-          "JavaScript",
-          "Figma",
-          "PHP",
-        ],
-      ].map((ring, index) => (
-        <div className="ring" key={index} aria-hidden="true">
-          {ring.map((name, i) => {
-            const [Icon, color] = techIcons[name]
-            const angle = (i * 2 * Math.PI) / ring.length
-            return (
-              <span
-                key={name}
-                style={{
-                  left: 50 + 50 * Math.cos(angle) + "%",
-                  top: 50 + 50 * Math.sin(angle) + "%",
-                  "--brand": color,
-                }}
-                title={name}
-              >
-                <Icon />
-              </span>
-            )
-          })}
-        </div>
-      ))}
     </div>
   )
 }
+
 export function Skills() {
   const { theme } = useTheme()
   return (

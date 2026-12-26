@@ -37,7 +37,7 @@ import {
   SiStripe,
 } from "react-icons/si"
 
-// name -> [Icon, brand colour shown on hover]. Names without an entry render as text.
+// name -> [Icon, brand colour]. Names without an entry render as text.
 export const techIcons = {
   Java: [FaJava, "#f89820"],
   "Spring Boot": [SiSpringboot, "#6db33f"],
