@@ -3,7 +3,7 @@
 export const profile = {
   name: "Kugavarathan Navaraththinarasa",
   shortName: "Kugavarathan",
-  initials: "KN",
+  initials: "NK",
   role: "Software Engineer",
   roles: [
     "Backend Developer",

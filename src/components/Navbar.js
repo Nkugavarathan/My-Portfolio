@@ -65,7 +65,7 @@ function Navbar() {
     <header className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
       <div className="container nav-inner">
         <a href="#home" className="nav-logo" onClick={() => setOpen(false)}>
-          <span className="logo-mark">{profile.initials}</span>
+          <img width="36" height="36" src={process.env.PUBLIC_URL + "/nk.svg"} alt={profile.initials} />
           <span className="logo-text">{profile.shortName}</span>
         </a>
 

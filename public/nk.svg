@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>NK</title>
+  <rect width="64" height="64" rx="15" fill="#2455dc"/>
+  <path fill="#fff" d="M8 48V16h7l10 18V16h7v32h-7L15 30v18z"/>
+  <path fill="#fff" d="M36 16h7v12l9-12h8L49 31l11 17h-9l-8-13v13h-7z"/>
+</svg>
