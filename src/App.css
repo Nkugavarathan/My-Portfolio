@@ -591,76 +591,41 @@ ul {
   pointer-events: none;
 }
 
-.portrait-wave {
+.portrait::before {
+  content: "";
   position: absolute;
-  inset: 4% 0 0;
-  display: flex;
-  gap: 1%;
-  align-items: center;
-  transform: rotate(-9deg);
+  inset: 12% 8% auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 20%, #fff9, #f5efff40 60%, transparent);
 }
-.portrait-wave span {
-  flex: 1;
-  border-radius: 100px;
-  background: linear-gradient(#5841ed, #3922aa 45%, #15104d);
-  animation: wave 5s ease-in-out infinite alternate;
+[data-theme="dark"] .portrait::before {
+  background: radial-gradient(circle at 42% 20%, #9282ff85, #665bc030 60%, transparent);
 }
-[data-theme="dark"] .portrait-wave span {
-  background: linear-gradient(#a99aff, #624aff 55%, #3724b2);
-}
-@keyframes wave {
-  from { transform: translateY(-5%) scaleY(.9); }
-  to { transform: translateY(4%) scaleY(1.04); }
-}
-.code-mark {
+.contours {
   position: absolute;
-  top: 20%;
-  left: 7%;
-  font: 700 clamp(24px, 3.5vw, 58px)/1 var(--mono);
-  letter-spacing: -.12em;
-  color: white;
-  text-shadow: 0 3px 16px #20146566;
-  transform: rotate(-12deg);
-  animation: lift 3.5s ease-in-out infinite alternate;
+  width: 110%;
+  left: -5%;
+  top: 0;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: .85;
+  opacity: .45;
 }
-.code-mark.braces {
-  inset: 55% 3% auto auto;
-  color: #ffac72;
-  transform: rotate(14deg);
-  animation-delay: -3s;
+@media (prefers-reduced-motion: no-preference) {
+  .contours { animation: contour-turn 52s linear infinite; }
 }
-@keyframes lift { to { translate: 0 -12px; } }
-@media (prefers-reduced-motion: reduce) {
-  .portrait-wave span, .code-mark { animation: none; }
+@keyframes contour-turn { to { transform: rotate(360deg); } }
+
+.hero-meta .social-row {
+  gap: clamp(6px, 1.6vw, 10px);
 }
-.portrait-link {
-  position: absolute;
-  bottom: 10%;
-  right: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 100px;
-  padding: 10px 16px;
-  background: #191534;
-  color: white;
-  font-weight: 600;
-  box-shadow: 0 6px 20px #140e4426;
-  transition: transform .2s;
-}
-.portrait-link:last-child {
-  left: 0;
-  right: auto;
-  background: white;
-  color: #191534;
-}
-.portrait-link:hover, .portrait-link:focus-visible { transform: translateY(-4px); }
 @media (max-width: 960px) {
   .hero-inner, .nav-inner { max-width: 100%; }
   .hero-title { font-size: min(8.6vw, 62px); }
   .hero-copy { padding: 20px 0 0; }
   .portrait { max-width: 480px; justify-self: center; width: 92%; }
-  .portrait-link { font-size: 13px; padding: 8px 12px; }
+
 }
 
 

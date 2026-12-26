@@ -90,7 +90,7 @@ function Hero() {
               <FiMapPin aria-hidden="true" /> {profile.location}
             </span>
             <div className="social-row">
-              {socialLinks.slice(2).map((s) => (
+              {socialLinks.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
@@ -107,32 +107,19 @@ function Hero() {
         </div>
 
         <div className="portrait">
-          <div className="portrait-wave" aria-hidden="true">
-            {Array.from({ length: 13 }, (_, index) => (
-              <span
-                key={index}
-                style={{
-                  height: 92 - Math.pow(Math.abs(index - 6), 1.6) * 2.8 + "%",
-                  animationDelay: -index * 0.35 + "s",
-                }}
+          <svg className="contours" viewBox="0 0 540 540" aria-hidden="true">
+            {Array.from({ length: 26 }, (_, i) => (
+              <ellipse
+                key={i}
+                cx="270"
+                cy="270"
+                rx={254 - i * 3}
+                ry={152 + i * 3}
+                transform={`rotate(${i * 4 - 50} 270 270)`}
               />
             ))}
-          </div>
+          </svg>
           <img src={photo} alt={profile.name} />
-          <span className="code-mark" aria-hidden="true">&lt;/&gt;</span>
-          <span className="code-mark braces" aria-hidden="true">{"{}"}</span>
-          {socialLinks.slice(0, 2).map((link) => (
-            <a
-              className="portrait-link"
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {link.icon}
-              {link.label} ↗
-            </a>
-          ))}
         </div>
       </div>
 
