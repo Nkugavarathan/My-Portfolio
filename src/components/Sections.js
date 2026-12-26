@@ -141,8 +141,9 @@ const calendarThemes = {
 
 
 function Orbit(){
- return <div className="orbit">
- <b>{profile.initials}</b>
+ const [paused,setPaused]=useState(false)
+return <div className={paused?"orbit paused":"orbit"}>
+ <button aria-label={paused?"Play orbit":"Pause orbit"} onClick={()=>setPaused(!paused)}>{paused?"▶":"Ⅱ"}</button>
  {[["Java","React","MySQL","Docker"],["Spring Boot","Git","PostgreSQL","Next.js","MongoDB","JavaScript","Figma","PHP"]].map((ring,index)=>
  <div className="ring" key={index} aria-hidden="true">
  {ring.map((name,i)=>{
