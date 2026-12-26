@@ -71,3 +71,4 @@ input,textarea{width:100%;padding:12px 0;border-bottom:1px solid var(--ink);bord
 .form-popup-backdrop{position:fixed;inset:0;background:#14102c99;display:grid;place-items:center;z-index:30}.form-popup{position:relative;border-radius:20px;background:var(--paper);width:min(90%,440px);padding:44px}
 .form-popup-close{position:absolute;right:12px;top:12px;font-size:22px}.form-popup-icon{display:block;font-size:34px;color:#25845b}.error .form-popup-icon{color:var(--hot)}.form-popup strong{font-size:24px}
 .signature{font-size:min(12.6vw,194px);text-align:center;border-block:1px solid;padding:4% 0 5%}
+.footer-inner,.social-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.footer-inner{padding:28px 0;font-size:14px}.social-row a:last-child{background:var(--ink);color:var(--paper)}
