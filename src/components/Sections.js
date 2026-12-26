@@ -219,6 +219,7 @@ function Orbit() {
               return (
                 <div
                   className="planet"
+                  title={name}
                   key={name}
                   style={{
                     "--position": ((i + 0.5) * 100) / ring.length + "%",
@@ -226,7 +227,6 @@ function Orbit() {
                   }}
                 >
                   <Icon />
-                  <span>{name}</span>
                 </div>
               )
             })}
@@ -239,7 +239,6 @@ function Orbit() {
         onClick={() => setPaused(!paused)}
       >
         {paused ? <FiPlay /> : <FiPause />}
-        {paused ? "Play" : "Pause"}
       </button>
     </div>
   )

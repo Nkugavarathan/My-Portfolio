@@ -56,7 +56,6 @@ function RotatingRole() {
 function Hero() {
   return (
     <section id="home" className="hero">
-      <div className="bg-blob bg-blob-hero" aria-hidden="true" />
 
       <div className="container hero-inner">
         <div className="hero-copy">
@@ -91,7 +90,7 @@ function Hero() {
               <FiMapPin aria-hidden="true" /> {profile.location}
             </span>
             <div className="social-row">
-              {socialLinks.map((s) => (
+              {socialLinks.slice(2).map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
@@ -107,16 +106,45 @@ function Hero() {
           </motion.div>
         </div>
 
-        <motion.div
-          className="hero-visual"
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        <div
+          className="portrait"
+          onPointerMove={(e) => {
+            const box = e.currentTarget.getBoundingClientRect()
+            e.currentTarget.style.setProperty(
+              "--tilt",
+              ((e.clientX - box.left) / box.width - 0.5) * 16 + "deg",
+            )
+          }}
+          onPointerLeave={(e) => e.currentTarget.style.removeProperty("--tilt")}
         >
-          <div className="blob-back" aria-hidden="true" />
-          <div className="blob-ring" aria-hidden="true" />
-          <img className="hero-photo" src={photo} alt={profile.name} />
-        </motion.div>
+          <div className="path" aria-hidden="true" />
+          <svg className="burst" viewBox="-50 -50 100 100" aria-hidden="true">
+            {Array.from({ length: 12 }, (_, i) => (
+              <rect
+                key={i}
+                x="-4"
+                y="-50"
+                width="8"
+                height="100"
+                transform={"rotate(" + i * 15 + ")"}
+              />
+            ))}
+          </svg>
+          <img src={photo} alt={profile.name} />
+          <div className="path foreground" aria-hidden="true" />
+          {socialLinks.slice(0, 2).map((link) => (
+            <a
+              className="satellite"
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {link.icon}
+              {link.label} ↗
+            </a>
+          ))}
+        </div>
       </div>
 
       <div className="container">
