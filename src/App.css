@@ -37,3 +37,4 @@ h1,h2,.signature{font-weight:800;letter-spacing:-.085em;line-height:.91}h1{font-
 .stats b{font-size:clamp(32px,4vw,68px);letter-spacing:-.075em;line-height:1.25}
 .about-grid,.contact-grid,.stack,.job-card{display:grid;grid-template-columns:1fr 1fr;gap:8%}.about-text{font-size:clamp(18px,1.55vw,25px)}.about-text p+p{margin-top:1em}.hl{font-weight:600}
 .edu-list{align-self:start;background:var(--wash);padding:clamp(24px,3vw,52px);border-radius:22px}.card-label{display:flex;gap:12px;align-items:center;margin-bottom:20px}.card-label svg{font-size:21px}
+.edu-item{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:20px}.edu-item+.edu-item{margin-top:24px}.edu-item strong{font-size:1.18rem;line-height:1.35}
