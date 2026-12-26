@@ -20,3 +20,4 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 h1,h2,.signature{font-weight:800;letter-spacing:-.085em;line-height:.91}h1{font-size:min(9.45vw,146px);margin:.24em 0 .3em -.055em}h1 span,.signature span{color:var(--hot)}
 .deck{font-size:clamp(17px,1.4vw,23px);max-width:39ch;line-height:1.5}.deck strong{font-weight:600}
 .actions{display:flex;align-items:center;gap:28px;margin-top:34px;font-weight:600}.actions svg{font-size:21px}.talk:hover{text-decoration-color:currentColor}
+.portrait{position:relative;isolation:isolate}.portrait img{position:absolute;bottom:0;left:3%;width:94%;height:96%;object-fit:contain;object-position:bottom;filter:grayscale(1) contrast(1.12)}
