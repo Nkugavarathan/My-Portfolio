@@ -695,6 +695,9 @@ ul {
   0%, 100% { transform: translateY(-14px); opacity: .65; }
   50% { transform: translateY(14px); opacity: 1; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .dot-wave span { animation: none; }
+}
 #experience .dot-wave, #contact .dot-wave { left: 0; --edge: 0%; }
 #skills .dot-wave {
   width: min(100%, 720px);
