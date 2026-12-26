@@ -222,7 +222,8 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer-inner">
+      <div className="container signature">{profile.shortName}<span>.</span></div>
+<div className="container footer-inner">
         <p>
           © {new Date().getFullYear()} {profile.name}
         </p>
