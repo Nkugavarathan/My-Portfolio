@@ -1493,7 +1493,6 @@ ul {
   letter-spacing: -.03em;
   fill: var(--text);
 }
-.wordmark tspan { fill: var(--flare); }
 
 .footer-inner {
   display: flex;

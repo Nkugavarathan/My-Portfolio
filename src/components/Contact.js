@@ -227,7 +227,7 @@ export function Footer() {
     <footer className="footer">
       <svg className="wordmark" viewBox="0 0 1200 205" aria-hidden="true">
         <text x="600" y="156" textAnchor="middle" textLength="1180" lengthAdjust="spacingAndGlyphs">
-          {profile.shortName}<tspan>.</tspan>
+          {profile.shortName}
         </text>
       </svg>
       <div className="container footer-inner">
