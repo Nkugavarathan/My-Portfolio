@@ -1,3 +1,4 @@
+import {FiFilm,FiShoppingCart,FiLayers,FiMap,FiActivity,FiShoppingBag,FiBriefcase,FiMessageSquare,FiTag} from "react-icons/fi"
 import React, { useState } from "react"
 import GitHubCalendar from "react-github-calendar"
 import {
@@ -120,10 +121,11 @@ function ProjectLinks({ project }) {
 }
 
 
+const symbols=[FiFilm,FiShoppingCart,FiLayers,FiMap,FiActivity,FiShoppingBag,FiBriefcase,FiMessageSquare,FiTag]
 export function Projects(){
  return <Section id="projects" eyebrow="03" title="Selected projects">
  {projects.map((project,i)=><details className="project" key={project.title} open={i===0}>
- <summary><span className="mono">{String(i+1).padStart(2,"0")}</span><strong>{project.title}</strong><span>{project.subtitle}</span></summary>
+ <summary><span className="mono">{String(i+1).padStart(2,"0")}</span><span className="symbol">{React.createElement(symbols[i] || FiLayers)}</span><strong>{project.title}</strong><span>{project.subtitle}</span></summary>
  <div className="case">
  <p><Rich text={project.description}/></p>
  {project.highlight && <p><Rich text={project.highlight}/></p>}
