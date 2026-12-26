@@ -573,38 +573,47 @@ ul {
 
 .portrait {
   position: relative;
-  isolation: isolate;
+  justify-self: center;
   width: 100%;
-  aspect-ratio: 1 / 1.08;
-  align-self: end;
+  max-width: 480px;
+  margin-bottom: 40px;
+  aspect-ratio: 1 / 1.15;
 }
+
+/* Solid blob the cut-out photo stands in front of */
+.blob-back {
+  position: absolute;
+  inset: 24% 2% 0 2%;
+  background: var(--blob);
+  animation: morph 14s ease-in-out infinite;
+}
+
+/* Thin outline blob, slightly offset, for depth */
+.blob-ring {
+  position: absolute;
+  inset: 18% -4% 4% 6%;
+  border: 1px solid var(--ring);
+  animation: morph 18s ease-in-out infinite reverse;
+}
+
 .portrait img {
   position: absolute;
+  left: 50%;
   bottom: 0;
-  left: 3%;
-  width: 94%;
-  height: 96%;
-  object-fit: contain;
-  object-position: bottom;
-  transform-origin: bottom;
-  transform: scale(1.34);
-  pointer-events: none;
+  width: 112%;
+  max-width: none;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 20px 30px var(--photo-shadow));
+  /* Fade the waist cut-off into the blob */
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
 
-.stone {
-  position: absolute;
-  width: 115%;
-  left: -7.5%;
-  top: -2%;
-  pointer-events: none;
-}
-
-.stone:not(.ready) {
-  width: 92%;
-  left: 4%;
-  top: 9%;
-  border-radius: 43% 57% 65% 35% / 56% 38% 62% 44%;
-  background: radial-gradient(circle at 30% 22%, #bab7cb, #47435f 48%, #211d36 72%, #7369ae);
+@media (prefers-reduced-motion: reduce) {
+  .blob-back, .blob-ring {
+    animation: none;
+    border-radius: 55% 45% 58% 42% / 52% 48% 56% 44%;
+  }
 }
 
 .hero-meta .social-row {
@@ -614,7 +623,7 @@ ul {
   .hero-inner, .nav-inner { max-width: 100%; }
   .hero-title { font-size: min(8.6vw, 62px); }
   .hero-copy { padding: 20px 0 0; }
-  .portrait { max-width: 480px; justify-self: center; width: 92%; }
+  .portrait { max-width: 360px; width: 92%; }
 
 }
 
@@ -676,7 +685,7 @@ ul {
 .footer { background: var(--hero); }
 .footer-inner { --muted: var(--text-soft); }
 
-/* Echo the dotted portrait backdrop at alternating edges. */
+/* Alternate the dotted pattern between section edges. */
 .section::before {
   content: "";
   position: absolute;

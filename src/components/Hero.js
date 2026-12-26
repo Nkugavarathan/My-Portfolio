@@ -5,7 +5,6 @@ import { FaWhatsapp } from "react-icons/fa"
 import { SiHackerrank, SiMedium } from "react-icons/si"
 import { CvButton, Rich } from "./ui"
 import { profile, stats } from "../data/portfolio"
-import Stone from "./Stone"
 import photo from "../Assets/profile-cutout.png"
 
 const fade = (delay) => ({
@@ -108,7 +107,8 @@ function Hero() {
         </div>
 
         <div className="portrait">
-          <Stone />
+          <div className="blob-back" aria-hidden="true" />
+          <div className="blob-ring" aria-hidden="true" />
           <img src={photo} alt={profile.name} />
         </div>
       </div>
