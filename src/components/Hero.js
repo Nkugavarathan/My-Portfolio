@@ -39,5 +39,6 @@ export default function Hero(){
  {socialLinks.slice(0,2).map(link=><a className="satellite" key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.icon}{link.label} ↗</a>)}
  </div>
  </div>
+ <div className="container folio mono"><span>◉ &nbsp; {profile.location}</span><a href="#about">Scroll to explore ↓</a></div>
  </section>
 }
