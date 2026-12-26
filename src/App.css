@@ -26,3 +26,4 @@ h1,h2,.signature{font-weight:800;letter-spacing:-.085em;line-height:.91}h1{font-
 .path{position:absolute;top:37%;left:-9%;width:118%;height:33%;border:1.5px solid currentColor;border-radius:50%;transform:rotate(calc(-24deg + var(--tilt,0deg)));transition:transform .45s ease-out}
 .foreground{clip-path:inset(50% 0 0);color:white;mix-blend-mode:difference}
 .burst{position:absolute;fill:var(--hot);width:27%;top:10%;right:0;transition:transform .7s}.portrait:hover .burst{transform:rotate(44deg)}
+.satellite{position:absolute;top:27%;right:-5%;display:flex;align-items:center;gap:9px;padding:10px 17px;background:var(--ink);color:var(--paper);border-radius:12px;font-weight:700;transform:rotate(6deg);transition:.25s}
