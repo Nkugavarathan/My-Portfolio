@@ -13,3 +13,4 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .nav-logo{gap:10px;font-weight:800;letter-spacing:-.055em;font-size:19px}.logo-mark{background:var(--ink);color:var(--paper);padding:6px 10px;border-radius:50%;letter-spacing:-.11em;transform:rotate(-10deg)}
 .nav-links{font-size:14px;font-weight:600}.nav-links a:hover,.nav-links .is-active,.talk{text-decoration:underline 3px var(--hot);text-underline-offset:7px}
 .nav-actions{gap:10px}.theme-toggle,.nav-toggle,.icon-btn{width:44px;height:44px;padding:0;font-size:20px}.nav .btn{padding:9px 18px}.nav-toggle,.nav-cv-mobile{display:none}
+@media(max-width:940px){.nav-inner{height:68px}.nav-toggle,.nav-cv-mobile{display:flex}.nav-links,.nav-cv-desktop{display:none}.nav-links.is-open{display:grid;position:absolute;top:100%;left:0;width:100%;background:var(--paper);padding:28px 6%;font-size:22px;max-height:75vh;overflow:auto;box-shadow:0 14px 24px #120f261a}}
