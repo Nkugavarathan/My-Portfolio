@@ -28,3 +28,4 @@ h1,h2,.signature{font-weight:800;letter-spacing:-.085em;line-height:.91}h1{font-
 .burst{position:absolute;fill:var(--hot);width:27%;top:10%;right:0;transition:transform .7s}.portrait:hover .burst{transform:rotate(44deg)}
 .satellite{position:absolute;top:27%;right:-5%;display:flex;align-items:center;gap:9px;padding:10px 17px;background:var(--ink);color:var(--paper);border-radius:12px;font-weight:700;transform:rotate(6deg);transition:.25s}
 .satellite:last-child{inset: auto auto 21% -4%;background:var(--hot);color:#160f2d;transform:rotate(-6deg)}.satellite:hover{transform:scale(1.08)}
+.folio{border-top:1px solid var(--ink);height:64px;display:flex;align-items:center;justify-content:space-between;position:relative;background:var(--hero)}
