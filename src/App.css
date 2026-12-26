@@ -2,6 +2,12 @@
    Design tokens
    ========================================================== */
 :root {
+  --hero: #252149;
+  --page: #12132b;
+  --wash: #201e43;
+  --sky: #112341;
+  --pattern: #b7b2ff40;
+  --flare: #ff805e;
   --bg: #070a12;
   --bg-elev: #0d1220;
   --surface: rgba(255, 255, 255, 0.035);
@@ -35,6 +41,12 @@
 
 /* Light theme: same tokens, light values */
 :root[data-theme="light"] {
+  --hero: #bcb2ff;
+  --page: #eceaff;
+  --wash: #d7d1ff;
+  --sky: #dbe8ff;
+  --pattern: #43389640;
+  --flare: #ff5934;
   --bg: #f6f7fb;
   --bg-elev: #ffffff;
   --surface: #ffffff;
@@ -536,7 +548,6 @@ ul {
 
 
 .hero {
-  --hero: #252149;
   --ink: #f7f6ff;
   --paper: #191534;
   --hot: #ff5934;
@@ -544,7 +555,6 @@ ul {
   padding-top: calc(var(--nav-h) + 22px);
 }
 :root[data-theme="light"] .hero {
-  --hero: #bcb2ff;
   --ink: #191534;
   --paper: #fff;
   --text: var(--ink);
@@ -710,6 +720,50 @@ ul {
 .section {
   padding: 64px 0;
   position: relative;
+  isolation: isolate;
+  background: linear-gradient(var(--page), var(--tint-center, var(--wash)), var(--page));
+}
+
+/* Shared edge colors keep the background continuous as sections resize. */
+:root[data-theme=light] .section { --accent: #2646aa; }
+#about {
+  background: linear-gradient(var(--hero), var(--page) 82%);
+}
+#experience, #highlights { --tint-center: var(--sky); }
+#skills {
+  background:
+    radial-gradient(ellipse 70% 310px at 50% 310px, var(--wash), transparent),
+    var(--page);
+}
+#contact { background: linear-gradient(var(--page), var(--hero)); }
+.footer { background: var(--hero); }
+.footer-inner { --muted: var(--text-soft); }
+
+/* Echo the dotted portrait backdrop at alternating edges. */
+.section::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(var(--pattern) 1px, transparent 1.3px) 0 0 / 7px 7px;
+  mask-image: radial-gradient(ellipse min(39vw, 560px) 340px at var(--edge, 100%) 185px,
+    black, transparent 96%);
+}
+#experience, #skills, #contact { --edge: 0%; }
+#skills::before {
+  mask-image: radial-gradient(ellipse 360px 320px at 50% 345px, black, transparent);
+}
+.section .eyebrow::after {
+  background: var(--flare);
+  height: 2px;
+  width: 42px;
+}
+.section .card, .contact-card {
+  box-shadow: 0 14px 44px -28px #20196045;
+}
+@media (max-width: 760px) {
+  .section::before { opacity: .55; }
 }
 
 .section-head {
