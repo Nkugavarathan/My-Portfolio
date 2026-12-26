@@ -235,7 +235,7 @@ function Branches({ count, reverse }) {
   const ends = count === 3 ? [100, 300, 500] : [150, 450]
   return (
     <svg className="stack-lines" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
-      {ends.map(x => {
+      {ends.map((x, position) => {
         const bend = Math.sign(x - 300) * 12
         const d = bend
           ? `M300 0 V18 q0 12 ${bend} 12 H${x - bend} q${bend} 0 ${bend} 12 V60`
@@ -243,7 +243,9 @@ function Branches({ count, reverse }) {
         return (
           <g key={x} transform={reverse ? "translate(0 60) scale(1 -1)" : undefined}>
             <path d={d} />
-            <path d={d} className={`signal${reverse ? " return" : ""}${bend ? "" : " short"}`} />
+            {count === 3 && !reverse && (
+              <circle className="signal" r="3" style={{ offsetPath: `path("${d}")`, "--step": position }} />
+            )}
           </g>
         )
       })}
@@ -268,10 +270,10 @@ function SkillMap() {
         <React.Fragment key={row.length}>
           <Branches count={row.length} />
           <div className="stack-row">
-            {row.map(([index, Icon]) => {
+            {row.map(([index, Icon], position) => {
               const { group, items } = skills[index]
               return (
-                <div className="stack-node" key={group}>
+                <div className="stack-node" key={group} style={row.length === 3 ? { "--step": position } : undefined}>
                   <h3><Icon aria-hidden="true" />{group}</h3>
                   <ul>
                     {items.map(item => {

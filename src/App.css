@@ -1003,7 +1003,9 @@ ul {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 100px 18px 26px;
+  --step-time: 1.55s;
+  --cycle: calc(3 * var(--step-time));
+  padding: 214px 18px 26px;
   background: radial-gradient(var(--border-strong) .8px, transparent 1px) center / 18px 18px,
     radial-gradient(ellipse at top, var(--accent-soft), transparent 68%);
   border: 1px solid var(--border);
@@ -1015,20 +1017,20 @@ ul {
   z-index: -1;
   pointer-events: none;
   inset: 0;
-  opacity: .62;
-  mask-image: linear-gradient(black 90px, transparent 225px);
+  opacity: .8;
+  mask-image: linear-gradient(black 268px, transparent 304px);
 }
 .stack-track {
   position: absolute;
-  width: min(88%, 850px);
-  height: 300px;
-  top: 22px;
+  width: 560px;
+  height: 560px;
+  top: 26px;
   left: 50%;
   transform: translateX(-50%);
   border: 1px solid var(--ring);
   border-radius: 50%;
 }
-.stack-track:first-child { width: min(60%, 550px); top: 66px; height: 220px; }
+.stack-track:first-child { width: 428px; top: 92px; height: 428px; }
 .stack-track span {
   position: absolute;
   top: 0;
@@ -1086,23 +1088,31 @@ ul {
 }
 .stack-lines path { vector-effect: non-scaling-stroke; stroke-width: 1.5; }
 .stack-lines .signal {
-  stroke: var(--accent);
-  stroke-width: 3;
-  stroke-linecap: round;
-  --offset: -144px;
-  stroke-dasharray: 16 128;
-  animation: transmit 1.8s linear infinite;
+  fill: var(--accent);
+  stroke: none;
+  opacity: 0;
   filter: drop-shadow(0 0 3px var(--accent));
+  animation: transmit var(--cycle) linear infinite;
+  animation-delay: calc(var(--step) * var(--step-time));
 }
-.stack-lines .short {
-  --offset: -48px;
-  stroke-dasharray: 9 39;
-  animation-duration: .6s;
+@keyframes transmit {
+  0% { offset-distance: 0%; opacity: 0; }
+  2% { opacity: 1; }
+  24% { offset-distance: 100%; opacity: 1; }
+  25%, 100% { offset-distance: 100%; opacity: 0; }
 }
-.stack-lines .return { animation-direction: reverse; }
-@keyframes transmit { from { stroke-dashoffset: 0px; } to { stroke-dashoffset: var(--offset); } }
-.paused .signal, .paused .stack-track span,
-.paused .stack-node::before, .paused .stack-end::before { animation-play-state: paused; }
+.stack-root + .stack-lines + .stack-row .stack-node {
+  animation: stack-arrival var(--cycle) ease-out infinite;
+  animation-delay: calc(var(--step) * var(--step-time));
+}
+@keyframes stack-arrival {
+  0%, 23%, 42%, 100% { border-color: var(--border-strong); box-shadow: none; }
+  25% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), 0 0 22px var(--ring), inset 0 0 16px var(--accent-soft); }
+}
+.stack-map.paused .signal, .stack-map.paused .stack-track span,
+.stack-map.paused .stack-row .stack-node, .stack-map.paused .stack-node::after {
+  animation-play-state: paused;
+}
 .stack-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .stack-node, .stack-end {
   margin: 0 8px;
@@ -1154,9 +1164,10 @@ ul {
 .stack-end h3 { font: 500 12px var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
 .stack-end p { color: var(--text-soft); font-size: 14px; margin: 0; }
 @media (max-width: 780px) {
-  .stack-map { padding: 100px 10px 20px; }
-  .stack-track { width: 108%; height: 230px; }
-  .stack-track:first-child { width: 76%; height: 170px; top: 61px; }
+  .stack-map { padding: 134px 10px 20px; }
+  .stack-orbit { mask-image: linear-gradient(black 150px, transparent 192px); }
+  .stack-track { width: min(90%, 360px); height: 344px; top: 20px; }
+  .stack-track:first-child { width: min(65%, 266px); height: 256px; top: 64px; }
   .stack-track span { width: 30px; font-size: 17px; }
   .stack-row { display: block; }
   .stack-lines { display: none; }
@@ -1169,14 +1180,32 @@ ul {
     left: 50%;
     height: 32px;
     width: 2px;
-    background: linear-gradient(var(--ring) 20%, var(--accent) 48% 58%, var(--ring) 80%) 0 0 / 100% 32px;
-    animation: flow-down .85s linear infinite;
+    background: var(--ring);
   }
-  @keyframes flow-down { to { background-position: 0 32px; } }
+  .stack-root + .stack-lines + .stack-row .stack-node::after {
+    content: "";
+    position: absolute;
+    top: -32px;
+    left: calc(50% - 2px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    opacity: 0;
+    animation: mobile-transmit var(--cycle) linear infinite;
+    animation-delay: calc(var(--step) * var(--step-time));
+  }
+  @keyframes mobile-transmit {
+    0% { transform: translateY(0); opacity: 0; }
+    2% { opacity: 1; }
+    24% { transform: translateY(29px); opacity: 1; }
+    25%, 100% { transform: translateY(29px); opacity: 0; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .stack-map .signal, .stack-toggle { display: none; }
-  .stack-track span, .stack-node::before, .stack-end::before { animation: none; }
+  .stack-map *, .stack-map *::after { animation: none !important; }
 }
 
 .github-card {
