@@ -3,6 +3,7 @@ import GitHubCalendar from "react-github-calendar"
 import {
   FiArrowUpRight,
   FiAward,
+  FiMonitor, FiServer, FiDatabase, FiGitBranch, FiTool, FiPause,
   FiBookOpen,
   FiCheckCircle,
   FiChevronDown,
@@ -200,48 +201,74 @@ const calendarThemes = {
 }
 
 
-const tracks = [
-  ["Java", "Spring Boot", ".NET Core", "React", "Next.js", "Node.js", "Express.js", "PHP"],
-  [
-    "MySQL", "Git", "PostgreSQL", "Tailwind CSS", "MongoDB", "JavaScript", "Docker",
-    "Figma", "GitHub", "JUnit 5", "Playwright", "Postman", "WordPress", "Spring Security",
-  ],
+const stackRows = [
+  [[1, FiMonitor], [0, FiServer], [2, FiDatabase]],
+  [[3, FiGitBranch], [4, FiTool]],
 ]
 
-function Orbit() {
+function Branches({ count, reverse }) {
+  const ends = count === 3 ? [100, 300, 500] : [150, 450]
+  return (
+    <svg className="stack-lines" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+      {ends.map(x => {
+        const bend = Math.sign(x - 300) * 12
+        const d = bend
+          ? `M300 0 V18 q0 12 ${bend} 12 H${x - bend} q${bend} 0 ${bend} 12 V60`
+          : "M300 0 V60"
+        return (
+          <g key={x} transform={reverse ? "translate(0 60) scale(1 -1)" : undefined}>
+            <path d={d} />
+            <path d={d} pathLength="100" className={reverse ? "signal return" : "signal"} />
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+function SkillMap() {
   const [paused, setPaused] = useState(false)
   return (
-    <div className={paused ? "orbit paused" : "orbit"}>
-      <div className="orbit-stage" aria-hidden="true">
-        <img className="orbit-core" src={process.env.PUBLIC_URL + "/nk.svg"} alt="" />
-        {tracks.map((ring, index) => (
-          <div className="ring" key={index}>
-            {ring.map((name, i) => {
-              const [Icon, color] = techIcons[name]
+    <div className={paused ? "stack-map paused" : "stack-map"}>
+      <button type="button" className="stack-toggle" aria-label={paused ? "Resume animation" : "Pause animation"}
+        onClick={() => setPaused(!paused)}>
+        {paused ? <FiPlay /> : <FiPause />}
+      </button>
+      <div className="stack-root">
+        <img src={process.env.PUBLIC_URL + "/nk.svg"} alt="NK" width="32" height="32" />
+        Full-stack development
+      </div>
+      {stackRows.map(row => (
+        <React.Fragment key={row.length}>
+          <Branches count={row.length} />
+          <div className="stack-row">
+            {row.map(([index, Icon]) => {
+              const { group, items } = skills[index]
               return (
-                <div
-                  className="planet"
-                  title={name}
-                  key={name}
-                  style={{
-                    "--position": ((i + 0.5) * 100) / ring.length + "%",
-                    "--brand": color,
-                  }}
-                >
-                  <Icon />
+                <div className="stack-node" key={group}>
+                  <h3><Icon aria-hidden="true" />{group}</h3>
+                  <ul>
+                    {items.map(item => {
+                      const [Logo, color] = techIcons[item] || []
+                      return (
+                        <li key={item}>
+                          {Logo && <Logo aria-hidden="true" color={color} />}
+                          {item}
+                        </li>
+                      )
+                    })}
+                  </ul>
                 </div>
               )
             })}
           </div>
-        ))}
+          <Branches count={row.length} reverse />
+        </React.Fragment>
+      ))}
+      <div className="stack-end">
+        <h3>Engineering practices</h3>
+        <p>{practices.join("  \u00b7  ")}</p>
       </div>
-      <button
-        type="button"
-        className="orbit-toggle"
-        aria-label={paused ? "Resume orbit" : "Pause orbit"}
-        title={paused ? "Resume orbit" : "Pause orbit"}
-        onClick={() => setPaused(!paused)}
-      />
     </div>
   )
 }
@@ -250,34 +277,7 @@ export function Skills() {
   const { theme } = useTheme()
   return (
     <Section id="skills" eyebrow="04" title="Skills & tools">
-      <Orbit />
-      <div className="card skills-panel">
-        {skills.map((s) => (
-          <Reveal key={s.group} className="skill-row">
-            <h3 className="skill-group">{s.group}</h3>
-            <ul className="tech-grid">
-              {s.items.map((item) => {
-                const entry = techIcons[item]
-                const Icon = entry && entry[0]
-                return (
-                  <li
-                    key={item}
-                    className={`tech-tile ${Icon ? "" : "text-only"}`}
-                    style={entry ? { "--brand": entry[1] } : undefined}
-                  >
-                    {Icon && <Icon aria-hidden="true" className="tech-icon" />}
-                    <span>{item}</span>
-                  </li>
-                )
-              })}
-            </ul>
-          </Reveal>
-        ))}
-        <Reveal className="skill-row">
-          <h3 className="skill-group">Practices</h3>
-          <p className="practices">{practices.join("  ·  ")}</p>
-        </Reveal>
-      </div>
+      <SkillMap />
 
       <Reveal className="card github-card">
         <h3 className="card-label">
