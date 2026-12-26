@@ -1081,16 +1081,20 @@ ul {
 .stack-lines .signal {
   fill: var(--accent);
   stroke: none;
+  offset-rotate: auto;
+  offset-anchor: 0 0;
   opacity: 0;
   filter: drop-shadow(0 0 3px var(--accent));
   animation: transmit var(--cycle) linear infinite;
   animation-delay: calc(var(--step) * var(--step-time));
 }
-/* Six equal time slots. The last card in each row sends a pulse to the junction below. */
+/* Align the shorter center route with the two curved routes at the junction. */
 .stack-lines .outgoing { animation-name: outgoing; }
+.stack-lines g:nth-child(2):not(:last-child) .outgoing { --junction: 35%; }
 @keyframes outgoing {
   0%, 13% { offset-distance: 100%; opacity: 0; }
   14% { opacity: 1; }
+  22% { offset-distance: var(--junction, 8%); }
   23.5% { offset-distance: 0%; opacity: 1; }
   24%, 100% { offset-distance: 0%; opacity: 0; }
 }
@@ -1196,10 +1200,10 @@ ul {
     content: "";
     position: absolute;
     top: -32px;
-    left: calc(50% - 2px);
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
+    left: calc(50% - .5px);
+    width: 3px;
+    height: 12px;
+    border-radius: 3px;
     background: var(--accent);
     box-shadow: 0 0 6px var(--accent);
     opacity: 0;
@@ -1209,8 +1213,8 @@ ul {
   @keyframes mobile-transmit {
     0% { transform: translateY(0); opacity: 0; }
     2% { opacity: 1; }
-    12% { transform: translateY(29px); opacity: 1; }
-    12.5%, 100% { transform: translateY(29px); opacity: 0; }
+    12% { transform: translateY(20px); opacity: 1; }
+    12.5%, 100% { transform: translateY(20px); opacity: 0; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

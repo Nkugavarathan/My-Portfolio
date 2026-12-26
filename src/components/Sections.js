@@ -243,10 +243,14 @@ function Branches({ count, reverse, start }) {
         return (
           <g key={x} transform={reverse ? "translate(0 60) scale(1 -1)" : undefined}>
             <path d={d} />
-            {(!reverse || position === count - 1) && (
-              <circle className={reverse ? "signal outgoing" : "signal"} r="3"
-                style={{ offsetPath: `path("${d}")`, "--step": start + position }} />
-            )}
+            <rect
+              className={reverse ? "signal outgoing" : "signal"}
+              x="-7" y="-1.5" width="14" height="3" rx="1.5"
+              style={{
+                offsetPath: `path("${d}")`,
+                "--step": start + (reverse ? count - 1 : position),
+              }}
+            />
           </g>
         )
       })}
