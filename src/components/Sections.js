@@ -202,8 +202,11 @@ const calendarThemes = {
 
 
 const tracks = [
-  ["Java", "React", "MySQL", "Docker"],
-  ["Spring Boot", "Git", "PostgreSQL", "Next.js", "MongoDB", "JavaScript", "Figma", "PHP"],
+  ["Java", "Spring Boot", ".NET Core", "React", "Next.js", "Node.js", "Express.js", "PHP"],
+  [
+    "MySQL", "Git", "PostgreSQL", "Tailwind CSS", "MongoDB", "JavaScript", "Docker",
+    "Figma", "GitHub", "JUnit 5", "Playwright", "Postman", "WordPress", "Spring Security",
+  ],
 ]
 
 function Orbit() {
