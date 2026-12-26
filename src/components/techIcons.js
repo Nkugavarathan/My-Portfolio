@@ -34,6 +34,7 @@ import {
   SiPostman,
   SiSwagger,
   SiFigma,
+  SiJira,
   SiWordpress,
   SiStripe,
 } from "react-icons/si"
@@ -75,6 +76,7 @@ export const techIcons = {
   Postman: [SiPostman, "#ff6c37"],
   Swagger: [SiSwagger, "#85ea2d"],
   Figma: [SiFigma, "#f24e1e"],
+  Jira: [SiJira, "#2684ff"],
   WordPress: [SiWordpress, "#21759b"],
   Stripe: [SiStripe, "#635bff"],
 }

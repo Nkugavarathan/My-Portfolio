@@ -174,13 +174,13 @@ export const skills = [
   },
   {
     group: "Tools & APIs",
-    items: ["IntelliJ IDEA", "VS Code", "Eclipse", "Postman", "Swagger", "Figma", "WordPress", "Stripe", "Gemini API"],
+    items: ["IntelliJ IDEA", "VS Code", "Eclipse", "Postman", "Swagger", "Jira", "Figma", "WordPress", "Stripe", "Gemini API"],
   },
 ]
 
 export const practices = [
   "OOP", "Design Patterns", "MVC", "Layered Architecture", "Microservices",
-  "Data Structures & Algorithms (DSA)", "Agile",
+  "DSA", "Agile",
 ]
 
 export const achievements = [
