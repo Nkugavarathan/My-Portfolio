@@ -7,7 +7,6 @@ import {
   FiCheckCircle,
   FiChevronDown,
   FiGithub,
-  FiPause,
   FiPlay,
   FiUsers,
 } from "react-icons/fi"
@@ -238,11 +237,11 @@ function Orbit() {
       </div>
       <button
         type="button"
-        aria-label={paused ? "Play orbit" : "Pause orbit"}
+        className="orbit-toggle"
+        aria-label={paused ? "Resume orbit" : "Pause orbit"}
+        title={paused ? "Resume orbit" : "Pause orbit"}
         onClick={() => setPaused(!paused)}
-      >
-        {paused ? <FiPlay /> : <FiPause />}
-      </button>
+      />
     </div>
   )
 }

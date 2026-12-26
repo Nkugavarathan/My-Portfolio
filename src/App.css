@@ -1648,22 +1648,18 @@ ul {
 .ring:first-of-type .planet { animation-direction: reverse; }
 @keyframes travel { to { offset-distance: calc(var(--position) + 100%); } }
 .paused .planet { animation-play-state: paused; }
-.orbit button {
+.orbit-toggle {
   position: absolute;
-  right: -7%;
-  bottom: -7%;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  color: var(--text-soft);
-  border: 1px solid var(--border);
-  background: var(--bg-elev);
+  inset: 42%;
+  padding: 0;
+  border: 0;
+  border-radius: 24%;
+  background: transparent;
   cursor: pointer;
 }
+.orbit-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
-  .orbit button { display: none; }
+  .orbit-toggle { display: none; }
   .planet { animation: none; }
 }
 
