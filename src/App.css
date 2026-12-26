@@ -8,3 +8,4 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .mono,.eyebrow,.card-label,.folio{font:500 .78rem/1.6 var(--mono);letter-spacing:.045em;text-transform:uppercase}
 .btn,.icon-btn,.nav-toggle,.theme-toggle{display:inline-flex;justify-content:center;align-items:center;gap:10px;border-radius:99px;border:1px solid currentColor;padding:12px 22px;font-weight:600;font-size:15px;transition:.2s}
 .btn-primary,.btn-ghost{background:var(--ink);color:var(--paper);border-color:transparent}.btn:hover,.icon-btn:hover{background:var(--hot);color:#140e26;border-color:transparent;transform:translateY(-2px)}
+.nav{position:sticky;top:0;z-index:10;background:var(--hero)}.nav-inner,.nav-links,.nav-actions,.nav-logo{display:flex;align-items:center;gap:clamp(14px,2vw,36px)}.nav-inner{height:80px;justify-content:space-between}
