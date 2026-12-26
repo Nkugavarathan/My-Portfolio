@@ -44,3 +44,4 @@ h1,h2,.signature{font-weight:800;letter-spacing:-.085em;line-height:.91}h1{font-
 .chip-row{display:flex;flex-wrap:wrap;gap:7px}.job-card .chip-row{grid-column:2;margin-top:12px}.chip{font:13px/1.4 var(--mono);border:1px solid var(--line);border-radius:100px;padding:6px 12px}
 .project{border-top:1px solid var(--line)}.project:last-child{border-bottom:1px solid var(--line)}summary{display:grid;grid-template-columns:40px 62px 1fr 34% 40px;align-items:center;gap:16px;padding:26px 10px;list-style:none}summary::-webkit-details-marker{display:none}
 summary strong{font-size:clamp(23px,3vw,46px);line-height:1.1;letter-spacing:-.055em}summary:hover{background:var(--wash)}
+.symbol{display:grid;place-items:center;width:54px;aspect-ratio:1;border-radius:50%;background:#baafff;color:#191534;font-size:24px}.project:nth-child(3n) .symbol{background:#ff7959}.project:nth-child(3n+1) .symbol{background:#cdf596}
