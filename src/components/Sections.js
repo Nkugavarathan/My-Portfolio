@@ -3,7 +3,7 @@ import GitHubCalendar from "react-github-calendar"
 import {
   FiArrowUpRight,
   FiAward,
-  FiMonitor, FiServer, FiDatabase, FiGitBranch, FiTool, FiPause,
+  FiMonitor, FiServer, FiDatabase, FiGitBranch, FiTool,
   FiBookOpen,
   FiCheckCircle,
   FiChevronDown,
@@ -231,7 +231,7 @@ function StackOrbit() {
   )
 }
 
-function Branches({ count, reverse }) {
+function Branches({ count, reverse, start }) {
   const ends = count === 3 ? [100, 300, 500] : [150, 450]
   return (
     <svg className="stack-lines" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
@@ -243,8 +243,9 @@ function Branches({ count, reverse }) {
         return (
           <g key={x} transform={reverse ? "translate(0 60) scale(1 -1)" : undefined}>
             <path d={d} />
-            {count === 3 && !reverse && (
-              <circle className="signal" r="3" style={{ offsetPath: `path("${d}")`, "--step": position }} />
+            {(!reverse || position === count - 1) && (
+              <circle className={reverse ? "signal outgoing" : "signal"} r="3"
+                style={{ offsetPath: `path("${d}")`, "--step": start + position }} />
             )}
           </g>
         )
@@ -254,26 +255,21 @@ function Branches({ count, reverse }) {
 }
 
 function SkillMap() {
-  const [paused, setPaused] = useState(false)
   return (
-    <div className={paused ? "stack-map paused" : "stack-map"}>
+    <div className="stack-map">
       <StackOrbit />
-      <button type="button" className="stack-toggle" aria-label={paused ? "Resume animation" : "Pause animation"}
-        onClick={() => setPaused(!paused)}>
-        {paused ? <FiPlay /> : <FiPause />}
-      </button>
       <div className="stack-root">
         <img src={process.env.PUBLIC_URL + "/nk.svg"} alt="NK" width="32" height="32" />
         Full-stack development
       </div>
-      {stackRows.map(row => (
+      {stackRows.map((row, rowIndex) => (
         <React.Fragment key={row.length}>
-          <Branches count={row.length} />
+          <Branches start={rowIndex * 3} count={row.length} />
           <div className="stack-row">
             {row.map(([index, Icon], position) => {
               const { group, items } = skills[index]
               return (
-                <div className="stack-node" key={group} style={row.length === 3 ? { "--step": position } : undefined}>
+                <div className="stack-node" key={group} style={{ "--step": rowIndex * 3 + position }}>
                   <h3><Icon aria-hidden="true" />{group}</h3>
                   <ul>
                     {items.map(item => {
@@ -290,10 +286,10 @@ function SkillMap() {
               )
             })}
           </div>
-          <Branches count={row.length} reverse />
+          <Branches start={rowIndex * 3} count={row.length} reverse />
         </React.Fragment>
       ))}
-      <div className="stack-end">
+      <div className="stack-end" style={{ "--step": 5 }}>
         <h3>Engineering practices</h3>
         <p>{practices.join("  \u00b7  ")}</p>
       </div>

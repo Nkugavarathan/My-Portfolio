@@ -1004,7 +1004,7 @@ ul {
   isolation: isolate;
   overflow: hidden;
   --step-time: 1.55s;
-  --cycle: calc(3 * var(--step-time));
+  --cycle: calc(6 * var(--step-time));
   padding: 214px 18px 26px;
   background: radial-gradient(var(--border-strong) .8px, transparent 1px) center / 18px 18px,
     radial-gradient(ellipse at top, var(--accent-soft), transparent 68%);
@@ -1050,22 +1050,13 @@ ul {
 }
 .stack-track:first-child span { animation-duration: 46s; animation-direction: reverse; }
 @keyframes stack-orbit { to { offset-distance: calc(var(--start) + 100%); } }
-.stack-toggle, .stack-root, .stack-node, .stack-end {
+.stack-root, .stack-node, .stack-end {
   background: var(--bg-elev);
   border: 1px solid var(--border-strong);
   border-radius: 18px;
   color: var(--text);
 }
-.stack-toggle {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
+
 .stack-root {
   display: flex;
   align-items: center;
@@ -1095,24 +1086,43 @@ ul {
   animation: transmit var(--cycle) linear infinite;
   animation-delay: calc(var(--step) * var(--step-time));
 }
+/* Six equal time slots. The last card in each row sends a pulse to the junction below. */
+.stack-lines .outgoing { animation-name: outgoing; }
+@keyframes outgoing {
+  0%, 13% { offset-distance: 100%; opacity: 0; }
+  14% { opacity: 1; }
+  23.5% { offset-distance: 0%; opacity: 1; }
+  24%, 100% { offset-distance: 0%; opacity: 0; }
+}
+.stack-lines:last-of-type .outgoing { animation-name: final-link; }
+@keyframes final-link {
+  0%, 16.66% { offset-distance: 100%; opacity: 0; }
+  18% { opacity: 1; }
+  28.66% { offset-distance: 0%; opacity: 1; }
+  29.16%, 100% { offset-distance: 0%; opacity: 0; }
+}
+.stack-row + .stack-lines + .stack-lines g:first-child .signal { animation-name: second-row; }
+@keyframes second-row {
+  0%, 6.8% { offset-distance: 0%; opacity: 0; }
+  7.5% { opacity: 1; }
+  12% { offset-distance: 100%; opacity: 1; }
+  12.5%, 100% { offset-distance: 100%; opacity: 0; }
+}
 @keyframes transmit {
   0% { offset-distance: 0%; opacity: 0; }
   2% { opacity: 1; }
-  24% { offset-distance: 100%; opacity: 1; }
-  25%, 100% { offset-distance: 100%; opacity: 0; }
+  12% { offset-distance: 100%; opacity: 1; }
+  12.5%, 100% { offset-distance: 100%; opacity: 0; }
 }
-.stack-root + .stack-lines + .stack-row .stack-node {
+.stack-node, .stack-end {
   animation: stack-arrival var(--cycle) ease-out infinite;
   animation-delay: calc(var(--step) * var(--step-time));
 }
 @keyframes stack-arrival {
-  0%, 23%, 42%, 100% { border-color: var(--border-strong); box-shadow: none; }
-  25% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), 0 0 22px var(--ring), inset 0 0 16px var(--accent-soft); }
+  0%, 11.5%, 21%, 100% { border-color: var(--border-strong); box-shadow: none; }
+  12.5% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), 0 0 22px var(--ring), inset 0 0 16px var(--accent-soft); }
 }
-.stack-map.paused .signal, .stack-map.paused .stack-track span,
-.stack-map.paused .stack-row .stack-node, .stack-map.paused .stack-node::after {
-  animation-play-state: paused;
-}
+
 .stack-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .stack-node, .stack-end {
   margin: 0 8px;
@@ -1120,7 +1130,7 @@ ul {
   text-align: center;
   transition: border-color .25s, box-shadow .25s;
 }
-.stack-node:hover, .stack-toggle:hover {
+.stack-node:hover {
   border-color: var(--accent);
   box-shadow: 0 0 24px var(--accent-soft);
 }
@@ -1182,7 +1192,7 @@ ul {
     width: 2px;
     background: var(--ring);
   }
-  .stack-root + .stack-lines + .stack-row .stack-node::after {
+  .stack-node::after, .stack-end::after {
     content: "";
     position: absolute;
     top: -32px;
@@ -1199,12 +1209,12 @@ ul {
   @keyframes mobile-transmit {
     0% { transform: translateY(0); opacity: 0; }
     2% { opacity: 1; }
-    24% { transform: translateY(29px); opacity: 1; }
-    25%, 100% { transform: translateY(29px); opacity: 0; }
+    12% { transform: translateY(29px); opacity: 1; }
+    12.5%, 100% { transform: translateY(29px); opacity: 0; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stack-map .signal, .stack-toggle { display: none; }
+  .stack-map .signal { display: none; }
   .stack-map *, .stack-map *::after { animation: none !important; }
 }
 
