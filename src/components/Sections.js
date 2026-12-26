@@ -5,7 +5,7 @@ import {
   FiAward,
   FiBookOpen,
   FiCheckCircle,
-  FiChevronDown,
+
   FiGithub,
   FiPlay,
   FiUsers,
@@ -119,83 +119,19 @@ function ProjectLinks({ project }) {
   )
 }
 
-export function Projects() {
-  const [showAll, setShowAll] = useState(false)
-  const featured = projects.filter((p) => p.featured)
-  const others = projects.filter((p) => !p.featured)
-  const visibleOthers = showAll ? others : others.slice(0, 3)
 
-  return (
-    <Section
-      id="projects"
-      eyebrow="03"
-      title="Selected projects"
-      intro="Systems I designed and built end to end. Each one is built around a real engineering problem: concurrency, payments, permissions or live data."
-    >
-      <div className="featured-grid">
-        {featured.map((p, i) => (
-          <Reveal key={p.title} delay={(i % 2) * 0.08} className="card project-card featured">
-            <div className="project-top">
-              <span className="project-index mono">0{i + 1}</span>
-              <ProjectLinks project={p} />
-            </div>
-            <h3>{p.title}</h3>
-            <p className="project-subtitle">{p.subtitle}</p>
-            <p>
-              <Rich text={p.description} />
-            </p>
-            {p.highlight && (
-              <p className="project-highlight">
-                <FiCheckCircle aria-hidden="true" />
-                <span>
-                  <Rich text={p.highlight} />
-                </span>
-              </p>
-            )}
-            <div className="chip-row">
-              {p.tech.map((t) => (
-                <Chip key={t}>{t}</Chip>
-              ))}
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
-      <Reveal className="subhead">
-        <h3>More projects</h3>
-      </Reveal>
-      <div className="mini-grid">
-        {visibleOthers.map((p) => (
-          <Reveal key={p.title} className="card project-card mini">
-            <h4>{p.title}</h4>
-            <p className="project-subtitle">{p.subtitle}</p>
-            <p>
-              <Rich text={p.description} />
-            </p>
-            <div className="chip-row">
-              {p.tech.slice(0, 5).map((t) => (
-                <Chip key={t}>{t}</Chip>
-              ))}
-            </div>
-            <ProjectLinks project={p} />
-          </Reveal>
-        ))}
-      </div>
-      {others.length > 3 && (
-        <div className="center">
-          <button className="btn btn-secondary" onClick={() => setShowAll((v) => !v)}>
-            {showAll ? "Show less" : `Show all ${others.length} projects`}
-            <FiChevronDown
-              aria-hidden="true"
-              style={{ transform: showAll ? "rotate(180deg)" : "none", transition: "transform .3s" }}
-            />
-          </button>
-        </div>
-      )}
-    </Section>
-  )
+export function Projects(){
+ return <Section id="projects" eyebrow="03" title="Selected projects">
+ {projects.map((project,i)=><details className="project" key={project.title} open={i===0}>
+ <summary><span className="mono">{String(i+1).padStart(2,"0")}</span><strong>{project.title}</strong><span>{project.subtitle}</span></summary>
+ <div className="case">
+ <p><Rich text={project.description}/></p>
+ {project.highlight && <p><Rich text={project.highlight}/></p>}
+ <div className="chip-row">{project.tech.map(t=><Chip key={t}>{t}</Chip>)}</div>
+ <ProjectLinks project={project}/>
+ </div></details>)}
+ </Section>
 }
-
 const calendarThemes = {
   dark: { level0: "#1a2233", level1: "#1e2f6b", level2: "#2c4bb0", level3: "#4a74f2", level4: "#9db8ff" },
   light: { level0: "#e8ebf2", level1: "#bfcffb", level2: "#86a5f5", level3: "#4a74f2", level4: "#2447b8" },
