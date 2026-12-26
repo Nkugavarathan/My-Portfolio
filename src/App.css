@@ -1001,12 +1001,53 @@ ul {
 /* Skills */
 .stack-map {
   position: relative;
-  padding: 36px 18px 26px;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 100px 18px 26px;
   background: radial-gradient(var(--border-strong) .8px, transparent 1px) center / 18px 18px,
     radial-gradient(ellipse at top, var(--accent-soft), transparent 68%);
   border: 1px solid var(--border);
   border-radius: 24px;
 }
+.stack-orbit {
+  overflow: hidden;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  opacity: .62;
+  mask-image: linear-gradient(black 90px, transparent 225px);
+}
+.stack-track {
+  position: absolute;
+  width: min(88%, 850px);
+  height: 300px;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid var(--ring);
+  border-radius: 50%;
+}
+.stack-track:first-child { width: min(60%, 550px); top: 66px; height: 220px; }
+.stack-track span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-rotate: 0deg;
+  offset-distance: var(--start);
+  animation: stack-orbit 65s linear infinite;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  aspect-ratio: 1;
+  font-size: 21px;
+  border-radius: 50%;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+}
+.stack-track:first-child span { animation-duration: 46s; animation-direction: reverse; }
+@keyframes stack-orbit { to { offset-distance: calc(var(--start) + 100%); } }
 .stack-toggle, .stack-root, .stack-node, .stack-end {
   background: var(--bg-elev);
   border: 1px solid var(--border-strong);
@@ -1048,22 +1089,20 @@ ul {
   stroke: var(--accent);
   stroke-width: 3;
   stroke-linecap: round;
-  stroke-dasharray: 7 110;
-  animation: transmit 6s linear infinite backwards;
+  --offset: -144px;
+  stroke-dasharray: 16 128;
+  animation: transmit 1.8s linear infinite;
   filter: drop-shadow(0 0 3px var(--accent));
 }
-.stack-lines .return { animation-delay: 1.5s; animation-name: converge; }
-@keyframes converge {
-  0% { stroke-dashoffset: -103; }
-  25%, 100% { stroke-dashoffset: 8; }
+.stack-lines .short {
+  --offset: -48px;
+  stroke-dasharray: 9 39;
+  animation-duration: .6s;
 }
-.stack-lines:nth-of-type(3) .signal { animation-delay: 3s; }
-.stack-lines:nth-of-type(4) .signal { animation-delay: 4.5s; }
-.paused .signal { animation-play-state: paused; }
-@keyframes transmit {
-  0% { stroke-dashoffset: 8; }
-  25%, 100% { stroke-dashoffset: -103; }
-}
+.stack-lines .return { animation-direction: reverse; }
+@keyframes transmit { from { stroke-dashoffset: 0px; } to { stroke-dashoffset: var(--offset); } }
+.paused .signal, .paused .stack-track span,
+.paused .stack-node::before, .paused .stack-end::before { animation-play-state: paused; }
 .stack-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .stack-node, .stack-end {
   margin: 0 8px;
@@ -1115,9 +1154,12 @@ ul {
 .stack-end h3 { font: 500 12px var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
 .stack-end p { color: var(--text-soft); font-size: 14px; margin: 0; }
 @media (max-width: 780px) {
-  .stack-map { padding: 20px 10px; }
+  .stack-map { padding: 100px 10px 20px; }
+  .stack-track { width: 108%; height: 230px; }
+  .stack-track:first-child { width: 76%; height: 170px; top: 61px; }
+  .stack-track span { width: 30px; font-size: 17px; }
   .stack-row { display: block; }
-  .stack-lines, .stack-toggle { display: none; }
+  .stack-lines { display: none; }
   .stack-root { font-size: 14px; }
   .stack-node, .stack-end { margin: 30px 0 0; position: relative; width: auto; }
   .stack-node::before, .stack-end::before {
@@ -1127,14 +1169,14 @@ ul {
     left: 50%;
     height: 32px;
     width: 2px;
-    background: linear-gradient(var(--ring), var(--accent), var(--ring)) 0 0 / 100% 200%;
-    animation: flow-down 1.6s linear 3;
+    background: linear-gradient(var(--ring) 20%, var(--accent) 48% 58%, var(--ring) 80%) 0 0 / 100% 32px;
+    animation: flow-down .85s linear infinite;
   }
-  @keyframes flow-down { to { background-position: 0 -200%; } }
+  @keyframes flow-down { to { background-position: 0 32px; } }
 }
 @media (prefers-reduced-motion: reduce) {
   .stack-map .signal, .stack-toggle { display: none; }
-  .stack-node::before, .stack-end::before { animation: none; }
+  .stack-track span, .stack-node::before, .stack-end::before { animation: none; }
 }
 
 .github-card {

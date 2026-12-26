@@ -206,6 +206,31 @@ const stackRows = [
   [[3, FiGitBranch], [4, FiTool]],
 ]
 
+const orbitTracks = [
+  ["Java", "Spring Boot", ".NET Core", "React", "Next.js", "Node.js", "Express.js", "PHP"],
+  ["MySQL", "Git", "PostgreSQL", "Tailwind CSS", "MongoDB", "JavaScript", "Docker",
+    "Figma", "GitHub", "JUnit 5", "Playwright", "Postman", "WordPress", "Spring Security"],
+]
+
+function StackOrbit() {
+  return (
+    <div className="stack-orbit" aria-hidden="true">
+      {orbitTracks.map(track => (
+        <div className="stack-track" key={track[0]}>
+          {track.map((name, index) => {
+            const [Logo, color] = techIcons[name]
+            return (
+              <span key={name} style={{ "--start": (100 * index / track.length) + "%" }}>
+                <Logo color={color} />
+              </span>
+            )
+          })}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function Branches({ count, reverse }) {
   const ends = count === 3 ? [100, 300, 500] : [150, 450]
   return (
@@ -218,7 +243,7 @@ function Branches({ count, reverse }) {
         return (
           <g key={x} transform={reverse ? "translate(0 60) scale(1 -1)" : undefined}>
             <path d={d} />
-            <path d={d} pathLength="100" className={reverse ? "signal return" : "signal"} />
+            <path d={d} className={`signal${reverse ? " return" : ""}${bend ? "" : " short"}`} />
           </g>
         )
       })}
@@ -230,6 +255,7 @@ function SkillMap() {
   const [paused, setPaused] = useState(false)
   return (
     <div className={paused ? "stack-map paused" : "stack-map"}>
+      <StackOrbit />
       <button type="button" className="stack-toggle" aria-label={paused ? "Resume animation" : "Pause animation"}
         onClick={() => setPaused(!paused)}>
         {paused ? <FiPlay /> : <FiPause />}
