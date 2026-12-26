@@ -68,3 +68,4 @@ summary:after{content:"+";font-size:32px;text-align:center;transition:.25s}.proj
 .contact-form,.field,.form-row{display:grid;gap:22px}.form-row{grid-template-columns:1fr 1fr}.field{gap:4px;font-weight:600;min-width:0}.form-submit{justify-self:start}.form-submit:disabled{opacity:.65}
 input,textarea{width:100%;padding:12px 0;border-bottom:1px solid var(--ink);border-radius:0;font-weight:400;resize:vertical}::placeholder{color:inherit;opacity:.7}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form-popup-backdrop{position:fixed;inset:0;background:#14102c99;display:grid;place-items:center;z-index:30}.form-popup{position:relative;border-radius:20px;background:var(--paper);width:min(90%,440px);padding:44px}
