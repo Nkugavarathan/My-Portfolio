@@ -206,7 +206,7 @@ export function Skills() {
 
 export function Highlights() {
   return (
-    <Section id="highlights" eyebrow="05" title="Leadership & achievements">
+    <Section id="highlights" eyebrow="05" title="Beyond work">
       <div className="highlights-grid">
         <Reveal className="card list-card">
           <h3 className="card-label">
