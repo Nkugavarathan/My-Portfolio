@@ -1375,7 +1375,7 @@ ul {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .nav-toggle {
     display: grid;
   }
@@ -1526,10 +1526,7 @@ ul {
 
 .skip:focus { top: 10px; }
 .hero-title { overflow-wrap: anywhere; }
-@media (max-width: 960px) {
-  .nav-links:not(.is-open) { display: none; }
-  .nav-toggle { display: inline-flex; }
-}
+
 .orbit {
   width: min(78%, 380px);
   aspect-ratio: 1;
