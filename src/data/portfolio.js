@@ -178,7 +178,10 @@ export const skills = [
   },
 ]
 
-export const practices = ["OOP", "Design Patterns", "MVC", "Layered Architecture", "Data Structures & Algorithms", "Agile"]
+export const practices = [
+  "OOP", "Design Patterns", "MVC", "Layered Architecture", "Microservices",
+  "Data Structures & Algorithms (DSA)", "Agile",
+]
 
 export const achievements = [
   "Semi-Finalist, HackX 8.0 (2023), University of Kelaniya",
