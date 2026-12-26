@@ -35,3 +35,4 @@ h1,h2,.signature{font-weight:800;letter-spacing:-.085em;line-height:.91}h1{font-
 .eyebrow{display:inline-block;border:1px solid;border-radius:50%;padding:5px 11px}.section-title{font-size:clamp(42px,6.4vw,104px);letter-spacing:-.075em}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:32px 0;margin-bottom:54px}.stats div{display:grid;text-align:center}.stats div+div{border-left:1px solid var(--line)}
 .stats b{font-size:clamp(32px,4vw,68px);letter-spacing:-.075em;line-height:1.25}
+.about-grid,.contact-grid,.stack,.job-card{display:grid;grid-template-columns:1fr 1fr;gap:8%}.about-text{font-size:clamp(18px,1.55vw,25px)}.about-text p+p{margin-top:1em}.hl{font-weight:600}
