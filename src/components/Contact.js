@@ -10,7 +10,7 @@ import {
   FiSend,
   FiX,
 } from "react-icons/fi"
-import { Reveal, CvButton, DotWave } from "./ui"
+import { Reveal, CvButton, DotWave, SectionBadge } from "./ui"
 import { socialLinks } from "./Hero"
 import { profile } from "../data/portfolio"
 
@@ -195,7 +195,7 @@ export function Contact() {
           <div className="bg-blob bg-blob-contact" aria-hidden="true" />
           <div className="contact-grid">
             <div className="contact-info">
-              <span className="eyebrow">06</span>
+              <SectionBadge id="contact">06</SectionBadge>
               <h2 className="section-title">Get in touch</h2>
               <p className="section-intro">
                 Have a <strong className="hl">job opportunity</strong>, a{" "}

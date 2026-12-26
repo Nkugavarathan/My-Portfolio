@@ -1,6 +1,6 @@
 import React, { useRef } from "react"
 import { motion, useInView, useReducedMotion } from "framer-motion"
-import { FiDownload } from "react-icons/fi"
+import { FiAward, FiBriefcase, FiDownload, FiFolder, FiLayers, FiMail, FiUser } from "react-icons/fi"
 import cv from "../Assets/kugavarathan.pdf"
 
 export function Reveal({ children, delay = 0, className, as = "div" }) {
@@ -32,13 +32,32 @@ export function DotWave() {
   )
 }
 
+const sectionIcons = {
+  about: FiUser,
+  experience: FiBriefcase,
+  projects: FiFolder,
+  skills: FiLayers,
+  highlights: FiAward,
+  contact: FiMail,
+}
+
+export function SectionBadge({ id, children }) {
+  const Icon = sectionIcons[id]
+  return (
+    <span className="eyebrow">
+      {Icon && <Icon aria-hidden="true" />}
+      <span>{children}</span>
+    </span>
+  )
+}
+
 export function Section({ id, eyebrow, title, intro, children }) {
   return (
     <section id={id} className="section">
       <DotWave />
       <div className="container">
         <Reveal className="section-head">
-          <span className="eyebrow">{eyebrow}</span>
+          <SectionBadge id={id}>{eyebrow}</SectionBadge>
           <h2 className="section-title">{title}</h2>
           {intro && <p className="section-intro">{intro}</p>}
         </Reveal>

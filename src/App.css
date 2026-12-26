@@ -723,13 +723,22 @@ ul {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-size: 13px;
-  font-weight: 600;
+  vertical-align: top;
+  gap: 9px;
+  padding: 7px 12px;
+  border: 1px solid var(--ring);
+  border-radius: 999px;
+  background: linear-gradient(115deg, var(--accent-soft), var(--surface));
+  box-shadow: inset 0 1px 0 var(--surface-hover);
+  font: 600 13px/1 var(--mono);
   color: var(--accent);
-  letter-spacing: 0.04em;
+  letter-spacing: .06em;
 }
-
+.eyebrow svg { font-size: 16px; }
+.eyebrow svg + span {
+  padding-left: 9px;
+  border-left: 1px solid var(--ring);
+}
 
 
 .section-title {
