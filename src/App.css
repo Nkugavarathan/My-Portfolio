@@ -671,25 +671,45 @@ ul {
 .footer-inner { --muted: var(--text-soft); }
 
 /* Alternate the dotted pattern between section edges. */
-.section::before {
-  content: "";
+.dot-wave {
+  display: flex;
+  overflow: hidden;
   position: absolute;
   pointer-events: none;
   z-index: -1;
-  inset: 0;
-  background: radial-gradient(var(--pattern) 1px, transparent 1.3px) 0 0 / 7px 7px;
+  top: 0;
+  right: 0;
+  width: min(39vw, 560px);
+  height: min(100%, 525px);
+  --dots: radial-gradient(var(--pattern) 1px, transparent 1.3px);
   mask-image: radial-gradient(ellipse min(39vw, 560px) 340px at var(--edge, 100%) 185px,
     black, transparent 96%);
 }
-#experience, #skills, #contact { --edge: 0%; }
-#skills::before {
+.dot-wave:empty, .dot-wave span { background: var(--dots) 0 0 / 7px 7px; }
+.dot-wave span {
+  flex: 0 0 7px;
+  margin: -21px 0;
+  animation: dot-swell 8s ease-in-out infinite;
+}
+@keyframes dot-swell {
+  0%, 100% { transform: translateY(-14px); opacity: .65; }
+  50% { transform: translateY(14px); opacity: 1; }
+}
+#experience .dot-wave, #contact .dot-wave { left: 0; --edge: 0%; }
+#skills .dot-wave {
+  width: min(100%, 720px);
+  height: min(100%, 665px);
+  left: 50%;
+  transform: translateX(-50%);
   mask-image: radial-gradient(ellipse 360px 320px at 50% 345px, black, transparent);
 }
 .section .card, .contact-card {
   box-shadow: 0 14px 44px -28px #20196045;
 }
 @media (max-width: 760px) {
-  .section::before { opacity: .55; }
+  .dot-wave { opacity: .55; }
+  .dot-wave span { display: none; }
+  .dot-wave span:nth-child(-n+43), #skills .dot-wave span { display: block; }
 }
 
 .section-head {

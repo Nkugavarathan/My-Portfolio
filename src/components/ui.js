@@ -1,5 +1,5 @@
-import React from "react"
-import { motion, useReducedMotion } from "framer-motion"
+import React, { useRef } from "react"
+import { motion, useInView, useReducedMotion } from "framer-motion"
 import { FiDownload } from "react-icons/fi"
 import cv from "../Assets/kugavarathan.pdf"
 
@@ -19,9 +19,23 @@ export function Reveal({ children, delay = 0, className, as = "div" }) {
   )
 }
 
+export function DotWave() {
+  const ref = useRef(null)
+  const visible = useInView(ref)
+  const reduced = useReducedMotion()
+  return (
+    <div ref={ref} className="dot-wave" aria-hidden="true">
+      {visible && !reduced && Array.from({ length: 104 }, (_, i) => (
+        <span key={i} style={{ animationDelay: `${-i * 0.16}s` }} />
+      ))}
+    </div>
+  )
+}
+
 export function Section({ id, eyebrow, title, intro, children }) {
   return (
     <section id={id} className="section">
+      <DotWave />
       <div className="container">
         <Reveal className="section-head">
           <span className="eyebrow">{eyebrow}</span>

@@ -10,7 +10,7 @@ import {
   FiSend,
   FiX,
 } from "react-icons/fi"
-import { Reveal, CvButton } from "./ui"
+import { Reveal, CvButton, DotWave } from "./ui"
 import { socialLinks } from "./Hero"
 import { profile } from "../data/portfolio"
 
@@ -189,6 +189,7 @@ function ContactForm() {
 export function Contact() {
   return (
     <section id="contact" className="section">
+      <DotWave />
       <div className="container">
         <Reveal className="contact-card">
           <div className="bg-blob bg-blob-contact" aria-hidden="true" />
