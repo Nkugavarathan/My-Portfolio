@@ -12,3 +12,4 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .nav-scrolled{background:var(--paper);box-shadow:0 1px var(--line)}
 .nav-logo{gap:10px;font-weight:800;letter-spacing:-.055em;font-size:19px}.logo-mark{background:var(--ink);color:var(--paper);padding:6px 10px;border-radius:50%;letter-spacing:-.11em;transform:rotate(-10deg)}
 .nav-links{font-size:14px;font-weight:600}.nav-links a:hover,.nav-links .is-active,.talk{text-decoration:underline 3px var(--hot);text-underline-offset:7px}
+.nav-actions{gap:10px}.theme-toggle,.nav-toggle,.icon-btn{width:44px;height:44px;padding:0;font-size:20px}.nav .btn{padding:9px 18px}.nav-toggle,.nav-cv-mobile{display:none}
