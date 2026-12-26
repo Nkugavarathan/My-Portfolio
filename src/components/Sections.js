@@ -207,6 +207,7 @@ const stackRows = [
 ]
 
 const orbitTracks = [
+  ["Jira", "n8n", "Jest", "Redux Toolkit", "Swagger", "Vercel"],
   ["Java", "Spring Boot", ".NET Core", "React", "Next.js", "Node.js", "Express.js", "PHP"],
   ["MySQL", "Git", "PostgreSQL", "Tailwind CSS", "MongoDB", "JavaScript", "Docker",
     "Figma", "GitHub", "JUnit 5", "Playwright", "Postman", "WordPress", "Spring Security"],
@@ -262,10 +263,7 @@ function SkillMap() {
   return (
     <div className="stack-map">
       <StackOrbit />
-      <div className="stack-root">
-        <img src={process.env.PUBLIC_URL + "/nk.svg"} alt="NK" width="32" height="32" />
-        Full-stack development
-      </div>
+      <div className="stack-root">My Skills</div>
       {stackRows.map((row, rowIndex) => (
         <React.Fragment key={row.length}>
           <Branches start={rowIndex * 3} count={row.length} />
