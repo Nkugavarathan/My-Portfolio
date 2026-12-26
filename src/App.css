@@ -56,3 +56,4 @@ summary:after{content:"+";font-size:32px;text-align:center;transition:.25s}.proj
 .ring span:hover,.tech-tile:hover svg{color:var(--brand);background:#191534}.ring span:hover{--text:white}
 @keyframes spin{to{transform:rotate(360deg)}}.ring,.ring svg{animation:spin var(--duration) linear infinite var(--direction)}
 .ring svg{animation-direction:reverse}.ring:first-of-type svg{animation-direction:normal}
+.orbit button{background:var(--ink);color:var(--paper);border-radius:50%;width:clamp(46px,6vw,86px);aspect-ratio:1;z-index:1;font-size:22px}.paused .ring,.paused svg,.orbit:has(span:hover) .ring,.orbit:has(span:hover) svg{animation-play-state:paused}
