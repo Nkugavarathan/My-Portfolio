@@ -1120,13 +1120,12 @@ ul {
 }
 .stack-node, .stack-end {
   animation: stack-arrival var(--cycle) ease-out infinite;
-  animation-delay: calc(var(--step) * var(--step-time));
+  /* The leading edge reaches its card 12% of a cycle after launch. */
+  animation-delay: calc(var(--step) * var(--step-time) + var(--cycle) * .12);
 }
 @keyframes stack-arrival {
-  /* Hold the resting border until the leading edge reaches the card. */
-  0% { border-color: var(--border-strong); box-shadow: none; animation-timing-function: step-end; }
-  12% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), 0 0 22px var(--ring), inset 0 0 16px var(--accent-soft); }
-  16%, 100% { border-color: var(--border-strong); box-shadow: none; }
+  0% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), 0 0 22px var(--ring), inset 0 0 16px var(--accent-soft); }
+  4%, 100% { border-color: var(--border-strong); box-shadow: none; }
 }
 
 .stack-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
