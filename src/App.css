@@ -15,3 +15,4 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .nav-actions{gap:10px}.theme-toggle,.nav-toggle,.icon-btn{width:44px;height:44px;padding:0;font-size:20px}.nav .btn{padding:9px 18px}.nav-toggle,.nav-cv-mobile{display:none}
 @media(max-width:940px){.nav-inner{height:68px}.nav-toggle,.nav-cv-mobile{display:flex}.nav-links,.nav-cv-desktop{display:none}.nav-links.is-open{display:grid;position:absolute;top:100%;left:0;width:100%;background:var(--paper);padding:28px 6%;font-size:22px;max-height:75vh;overflow:auto;box-shadow:0 14px 24px #120f261a}}
 @media(max-width:370px){.logo-text{display:none}}
+#home{background:var(--hero);overflow:hidden}.cover{display:grid;grid-template-columns:52% 48%;min-height:clamp(560px,calc(100svh - 144px),920px)}.intro{align-self:center;padding:55px 0;position:relative;z-index:2}
