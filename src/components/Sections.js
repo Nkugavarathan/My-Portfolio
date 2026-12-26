@@ -188,7 +188,7 @@ export function Skills() {
 
       </div><Reveal className="card github-card">
         <h3 className="card-label">
-          <FiGithub aria-hidden="true" /> GitHub contributions
+          <FiGithub aria-hidden="true" /> <a href={profile.socials.github}>GitHub contributions ↗</a>
         </h3>
         <div className="github-calendar">
           <GitHubCalendar
