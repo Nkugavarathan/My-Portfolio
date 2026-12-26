@@ -179,7 +179,7 @@ export const skills = [
 ]
 
 export const practices = [
-  "OOP", "Design Patterns", "MVC", "Layered Architecture", "Microservices",
+  "OOP", "System Design", "MVC", "Layered Architecture", "Microservices",
   "DSA", "Agile",
 ]
 
