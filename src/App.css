@@ -1605,3 +1605,8 @@ ul {
   .orbit button { display: none; }
   .ring, .ring svg { animation: none; }
 }
+
+.footer .social-row { flex-wrap: wrap; justify-content: center; }
+@media (max-width: 390px) {
+  .hero-title { font-size: 8.6vw; }
+}
