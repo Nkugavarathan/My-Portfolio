@@ -9,6 +9,7 @@ import "./App.css"
 function App() {
   return (
     <ThemeProvider>
+      <a className="skip" href="#home">Skip to content</a>
       <Navbar />
       <main>
         <Hero />
