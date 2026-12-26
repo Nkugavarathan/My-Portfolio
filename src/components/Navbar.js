@@ -59,6 +59,7 @@ function Navbar() {
             <a
               key={link.id}
               href={`#${link.id}`}
+              aria-current={active === link.id ? "location" : undefined}
               className={active === link.id ? "is-active" : ""}
               onClick={() => setOpen(false)}
             >
