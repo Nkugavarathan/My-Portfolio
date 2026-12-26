@@ -1,6 +1,5 @@
 import React, { useState } from "react"
 import GitHubCalendar from "react-github-calendar"
-import ProjectScene from "./ProjectScene"
 import {
   FiArrowUpRight,
   FiAward,
@@ -135,7 +134,6 @@ export function Projects() {
       <div className="featured-grid">
         {featured.map((p, i) => (
           <Reveal key={p.title} delay={(i % 2) * 0.08} className="card project-card featured">
-            <ProjectScene title={p.title} />
             <div className="project-top">
               <span className="project-index mono">0{i + 1}</span>
               <ProjectLinks project={p} />
@@ -234,11 +232,11 @@ function StackOrbit() {
   )
 }
 
-function Branches({ count, reverse, start }) {
+function Branches({ count, reverse, phase }) {
   const ends = count === 3 ? [100, 300, 500] : [150, 450]
   return (
-    <svg className="stack-lines" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
-      {ends.map((x, position) => {
+    <svg className="stack-lines" style={{ "--phase": phase }} viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+      {ends.map((x) => {
         const bend = Math.sign(x - 300) * 12
         const d = bend
           ? `M300 0 V18 q0 12 ${bend} 12 H${x - bend} q${bend} 0 ${bend} 12 V60`
@@ -251,7 +249,7 @@ function Branches({ count, reverse, start }) {
               x={reverse ? 0 : -14} y="-1.5" width="14" height="3" rx="1.5"
               style={{
                 offsetPath: `path("${d}")`,
-                "--step": start + (reverse ? count - 1 : position),
+                "--junction": bend ? (count === 3 ? "8%" : "10%") : "35%",
               }}
             />
           </g>
@@ -268,12 +266,12 @@ function SkillMap() {
       <div className="stack-root">My Skills</div>
       {stackRows.map((row, rowIndex) => (
         <React.Fragment key={row.length}>
-          <Branches start={rowIndex * 3} count={row.length} />
-          <div className="stack-row">
-            {row.map(([index, Icon], position) => {
+          <Branches phase={rowIndex * 2} count={row.length} />
+          <div className="stack-row" style={{ "--phase": rowIndex }}>
+            {row.map(([index, Icon]) => {
               const { group, items } = skills[index]
               return (
-                <div className="stack-node" key={group} style={{ "--step": rowIndex * 3 + position }}>
+                <div className="stack-node" key={group}>
                   <h3><Icon aria-hidden="true" />{group}</h3>
                   <ul>
                     {items.map(item => {
@@ -290,10 +288,10 @@ function SkillMap() {
               )
             })}
           </div>
-          <Branches start={rowIndex * 3} count={row.length} reverse />
+          <Branches phase={rowIndex * 2 + 1} count={row.length} reverse />
         </React.Fragment>
       ))}
-      <div className="stack-end" style={{ "--step": 5 }}>
+      <div className="stack-end" style={{ "--phase": stackRows.length }}>
         <h3>Engineering practices</h3>
         <p>{practices.join("  \u00b7  ")}</p>
       </div>
