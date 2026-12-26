@@ -1,5 +1,6 @@
 import React, { useState } from "react"
 import GitHubCalendar from "react-github-calendar"
+import ProjectScene from "./ProjectScene"
 import {
   FiArrowUpRight,
   FiAward,
@@ -134,6 +135,7 @@ export function Projects() {
       <div className="featured-grid">
         {featured.map((p, i) => (
           <Reveal key={p.title} delay={(i % 2) * 0.08} className="card project-card featured">
+            <ProjectScene title={p.title} />
             <div className="project-top">
               <span className="project-index mono">0{i + 1}</span>
               <ProjectLinks project={p} />

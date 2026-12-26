@@ -943,6 +943,43 @@ ul {
   margin-bottom: 6px;
 }
 
+.project-scene {
+  display: grid;
+  place-items: center;
+  margin: -28px -28px 9px;
+  padding: 14px 0;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(var(--border-strong) .8px, transparent 1px) center / 14px 14px,
+    radial-gradient(ellipse at 50% 100%, var(--accent-soft), transparent 78%),
+    var(--tint);
+}
+.project-scene svg { width: min(100%, 360px); }
+.scene-tint { fill: var(--accent-soft); }
+.seat-booked, .task-progress { fill: currentColor; }
+.checkout-beam, .transfer-trail { filter: drop-shadow(0 0 4px var(--accent)); }
+.transfer-trail { stroke-dasharray: 14 86; }
+@media (prefers-reduced-motion: no-preference) {
+  .seat-booked { animation: reserve-seat 5s ease-in-out infinite both; }
+  .checkout-beam { animation: read-barcode 3s ease-in-out infinite alternate; }
+  .task-progress { animation: fill-task 6s ease-in-out infinite both; }
+  .transfer-trail { animation: drive-route 5s linear infinite; }
+}
+@keyframes reserve-seat {
+  0%, 12%, 95%, 100% { opacity: 0; }
+  22%, 78% { opacity: 1; }
+}
+@keyframes read-barcode {
+  from { transform: translateY(-28px); }
+  to { transform: translateY(28px); }
+}
+@keyframes fill-task {
+  0%, 100% { transform: scaleX(0); }
+  22%, 58% { transform: scaleX(1); }
+}
+@keyframes drive-route { to { stroke-dashoffset: -100; } }
+
 .project-index {
   font-size: 13px;
   color: var(--muted);
