@@ -139,11 +139,25 @@ const calendarThemes = {
   light: { level0: "#e8ebf2", level1: "#bfcffb", level2: "#86a5f5", level3: "#4a74f2", level4: "#2447b8" },
 }
 
+
+function Orbit(){
+ return <div className="orbit">
+ <b>{profile.initials}</b>
+ {[["Java","React","MySQL","Docker"],["Spring Boot","Git","PostgreSQL","Next.js","MongoDB","JavaScript","Figma","PHP"]].map((ring,index)=>
+ <div className="ring" key={index} aria-hidden="true">
+ {ring.map((name,i)=>{
+ const [Icon,color]=techIcons[name]
+ const angle=i*2*Math.PI/ring.length
+ return <span key={name} style={{left:50+50*Math.cos(angle)+"%",top:50+50*Math.sin(angle)+"%", "--brand":color}} title={name}><Icon/></span>
+ })}
+ </div>)}
+ </div>
+}
 export function Skills() {
   const { theme } = useTheme()
   return (
     <Section id="skills" eyebrow="04" title="Skills & tools">
-      <div className="card skills-panel">
+      <div className="stack"><Orbit/><div className="card skills-panel">
         {skills.map((s) => (
           <Reveal key={s.group} className="skill-row">
             <h3 className="skill-group">{s.group}</h3>
@@ -171,7 +185,7 @@ export function Skills() {
         </Reveal>
       </div>
 
-      <Reveal className="card github-card">
+      </div><Reveal className="card github-card">
         <h3 className="card-label">
           <FiGithub aria-hidden="true" /> GitHub contributions
         </h3>
