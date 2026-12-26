@@ -68,7 +68,7 @@ function ContactForm() {
     if (!showPopup) return
     const id = setTimeout(
       () => setStatus({ state: "idle", message: "" }),
-      status.state === "sent" ? 4000 : 6000,
+      status.state === "sent" ? 4000 : 6000
     )
     return () => clearTimeout(id)
   }, [showPopup, status.state])
@@ -140,11 +140,7 @@ function ContactForm() {
         aria-hidden="true"
       />
 
-      <button
-        className="btn btn-primary form-submit"
-        type="submit"
-        disabled={sending}
-      >
+      <button className="btn btn-primary form-submit" type="submit" disabled={sending}>
         <FiSend aria-hidden="true" /> {sending ? "Sending..." : "Send message"}
       </button>
 
@@ -176,11 +172,7 @@ function ContactForm() {
                 <FiX />
               </button>
               <span className="form-popup-icon">
-                {status.state === "sent" ? (
-                  <FiCheckCircle />
-                ) : (
-                  <FiAlertCircle />
-                )}
+                {status.state === "sent" ? <FiCheckCircle /> : <FiAlertCircle />}
               </span>
               <strong>
                 {status.state === "sent" ? "Message sent!" : "Message not sent"}
@@ -199,13 +191,15 @@ export function Contact() {
     <section id="contact" className="section">
       <div className="container">
         <Reveal className="contact-card">
+          <div className="bg-blob bg-blob-contact" aria-hidden="true" />
           <div className="contact-grid">
             <div className="contact-info">
               <span className="eyebrow">06</span>
-              <h2 className="section-title">Let’s talk.</h2>
+              <h2 className="section-title">Get in touch</h2>
               <p className="section-intro">
-                Have a project or a role in mind? I’ll reply within one working
-                day.
+                Have a <strong className="hl">job opportunity</strong>, a{" "}
+                <strong className="hl">project</strong> or a question? Send me a
+                message and I'll get back to you within 1 working day.
               </p>
               <div className="contact-details">
                 <a href={profile.socials.email}>
@@ -231,10 +225,6 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="container signature">
-        {profile.shortName}
-        <span>.</span>
-      </div>
       <div className="container footer-inner">
         <p>
           © {new Date().getFullYear()} {profile.name}

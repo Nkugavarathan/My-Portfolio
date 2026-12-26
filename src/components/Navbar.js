@@ -51,7 +51,7 @@ function Navbar() {
   useEffect(() => {
     if (!open) return
     const close = (e) => {
-      if (e.key === "Escape" || window.innerWidth > 940) setOpen(false)
+      if (e.key === "Escape" || window.innerWidth > 960) setOpen(false)
     }
     window.addEventListener("keydown", close)
     window.addEventListener("resize", close)
