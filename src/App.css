@@ -27,7 +27,6 @@
   --tint: rgba(255, 255, 255, 0.03);
   --tint-hover: rgba(255, 255, 255, 0.05);
   --nav-bg: rgba(7, 10, 18, 0.72);
-  --nav-bg-solid: rgba(7, 10, 18, 0.97);
   --on-accent: #fff;
   --accent-hover: #5031bc;
   --ring: #c2afff80;
@@ -60,7 +59,6 @@
   --tint: rgba(15, 23, 42, 0.025);
   --tint-hover: rgba(15, 23, 42, 0.045);
   --nav-bg: rgba(246, 247, 251, 0.8);
-  --nav-bg-solid: rgba(246, 247, 251, 0.98);
   --shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.25);
   --ring: #6141d980;
   --photo-shadow: rgba(15, 23, 42, 0.25);
@@ -1656,21 +1654,26 @@ ul {
     display: none;
   }
   .nav-links {
-    position: fixed;
-    inset: var(--nav-h) 0 0 0;
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(100vh - var(--nav-h) + 1px);
+    height: calc(100dvh - var(--nav-h) + 1px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
     padding: 24px;
-    background: var(--nav-bg-solid);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    visibility: hidden;
     transform: translateY(-12px);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease, transform 0.25s ease;
   }
   .nav-links.is-open {
+    visibility: visible;
     opacity: 1;
     transform: none;
     pointer-events: auto;
@@ -1685,6 +1688,7 @@ ul {
     margin-top: 16px;
   }
   .nav-cv-mobile .btn {
+    color: var(--on-accent);
     width: 100%;
     justify-content: center;
   }
@@ -1722,6 +1726,7 @@ ul {
   .mini-grid {
     grid-template-columns: 1fr;
   }
+  .project-scene { margin: -22px -22px 9px; }
   .stats {
     grid-template-columns: 1fr;
   }
