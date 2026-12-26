@@ -15,7 +15,7 @@ export const profile = {
   email: "kugavarathan28@gmail.com",
   phone: "+94 77 501 9192",
   tagline:
-    "I build **secure, reliable web applications** with **Java & Spring Boot**, the **MERN stack**, **Next.js** and **PHP**.",
+    "I build **secure, reliable web applications** with **Java & Spring Boot**, **.NET Core**, the **MERN stack**, **Next.js** and **PHP**.",
   summary: [
     "I'm a **4th-year BSc (Hons) Computing and Information Systems** undergraduate at Sabaragamuwa University of Sri Lanka, with a strong interest in **backend software development**.",
     "I work mainly with **Java and Spring Boot**, **OOP**, **data structures & algorithms**, **design patterns**, **RESTful APIs** and relational databases (**MySQL, PostgreSQL**). I test my work at every level with **JUnit 5, Testcontainers and Playwright**, and ship with **Git, Docker and Agile** practices.",
@@ -161,7 +161,7 @@ export const projects = [
 export const skills = [
   {
     group: "Backend",
-    items: ["Java", "Spring Boot", "Spring Security", "Hibernate / JPA", "Node.js", "Express.js", "JWT", "PHP", "REST APIs"],
+    items: ["Java", ".NET Core", "Spring Boot", "Spring Security", "Hibernate / JPA", "Node.js", "Express.js", "JWT", "PHP", "REST APIs"],
   },
   {
     group: "Frontend",

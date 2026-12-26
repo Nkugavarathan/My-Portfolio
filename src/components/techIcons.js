@@ -1,5 +1,6 @@
 import { FaJava } from "react-icons/fa"
 import {
+  SiDotnet,
   SiSpringboot,
   SiSpringsecurity,
   SiHibernate,
@@ -39,6 +40,7 @@ import {
 
 // name -> [Icon, brand colour]. Names without an entry render as text.
 export const techIcons = {
+  ".NET Core": [SiDotnet, "#8655e6"],
   Java: [FaJava, "#f89820"],
   "Spring Boot": [SiSpringboot, "#6db33f"],
   "Spring Security": [SiSpringsecurity, "#6db33f"],
