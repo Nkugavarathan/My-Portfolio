@@ -27,7 +27,9 @@ export default function Hero(){
  <a className="talk" href="#contact">Get in touch</a></div>
  </div>
  <div className="portrait">
+ <div className="path" aria-hidden="true"/>
  <img src={photo} alt={profile.name} />
+ <div className="path foreground" aria-hidden="true"/>
  </div>
  </div>
  </section>
