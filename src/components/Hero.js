@@ -26,7 +26,10 @@ export default function Hero(){
  <div className="actions"><a className="btn btn-primary" href="#projects">View projects <FiArrowDownRight/></a>
  <a className="talk" href="#contact">Get in touch</a></div>
  </div>
- <div className="portrait">
+ <div className="portrait" onPointerMove={e=>{
+ const box=e.currentTarget.getBoundingClientRect()
+ e.currentTarget.style.setProperty("--tilt", ((e.clientX-box.left)/box.width-.5)*16+"deg")
+ }} onPointerLeave={e=>e.currentTarget.style.removeProperty("--tilt")}>
  <div className="path" aria-hidden="true"/>
  <svg className="burst" viewBox="-50 -50 100 100" aria-hidden="true">
  {Array.from({length:12},(_,i)=><rect key={i} x="-4" y="-50" width="8" height="100" transform={"rotate("+i*15+")"}/>)}
