@@ -1102,7 +1102,7 @@ ul {
 @keyframes final-link {
   0%, 16.66% { offset-distance: 100%; opacity: 0; }
   18% { opacity: 1; }
-  28.66% { offset-distance: 0%; opacity: 1; }
+  28.666667% { offset-distance: 0%; opacity: 1; }
   29.16%, 100% { offset-distance: 0%; opacity: 0; }
 }
 .stack-row + .stack-lines + .stack-lines g:first-child .signal { animation-name: second-row; }
@@ -1123,8 +1123,10 @@ ul {
   animation-delay: calc(var(--step) * var(--step-time));
 }
 @keyframes stack-arrival {
-  0%, 11.5%, 21%, 100% { border-color: var(--border-strong); box-shadow: none; }
-  12.5% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), 0 0 22px var(--ring), inset 0 0 16px var(--accent-soft); }
+  /* Hold the resting border until the leading edge reaches the card. */
+  0% { border-color: var(--border-strong); box-shadow: none; animation-timing-function: step-end; }
+  12% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), 0 0 22px var(--ring), inset 0 0 16px var(--accent-soft); }
+  16%, 100% { border-color: var(--border-strong); box-shadow: none; }
 }
 
 .stack-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
@@ -1132,11 +1134,6 @@ ul {
   margin: 0 8px;
   padding: 22px 14px;
   text-align: center;
-  transition: border-color .25s, box-shadow .25s;
-}
-.stack-node:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 24px var(--accent-soft);
 }
 .stack-map h3 {
   display: flex;
@@ -1213,8 +1210,8 @@ ul {
   @keyframes mobile-transmit {
     0% { transform: translateY(0); opacity: 0; }
     2% { opacity: 1; }
-    12% { transform: translateY(20px); opacity: 1; }
-    12.5%, 100% { transform: translateY(20px); opacity: 0; }
+    12% { transform: translateY(19px); opacity: 1; }
+    12.5%, 100% { transform: translateY(19px); opacity: 0; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -245,7 +245,7 @@ function Branches({ count, reverse, start }) {
             <path d={d} />
             <rect
               className={reverse ? "signal outgoing" : "signal"}
-              x="-7" y="-1.5" width="14" height="3" rx="1.5"
+              x={reverse ? 0 : -14} y="-1.5" width="14" height="3" rx="1.5"
               style={{
                 offsetPath: `path("${d}")`,
                 "--step": start + (reverse ? count - 1 : position),
