@@ -106,35 +106,24 @@ function Hero() {
           </motion.div>
         </div>
 
-        <div
-          className="portrait"
-          onPointerMove={(e) => {
-            const box = e.currentTarget.getBoundingClientRect()
-            e.currentTarget.style.setProperty(
-              "--tilt",
-              ((e.clientX - box.left) / box.width - 0.5) * 16 + "deg",
-            )
-          }}
-          onPointerLeave={(e) => e.currentTarget.style.removeProperty("--tilt")}
-        >
-          <div className="path" aria-hidden="true" />
-          <svg className="burst" viewBox="-50 -50 100 100" aria-hidden="true">
-            {Array.from({ length: 12 }, (_, i) => (
-              <rect
-                key={i}
-                x="-4"
-                y="-50"
-                width="8"
-                height="100"
-                transform={"rotate(" + i * 15 + ")"}
+        <div className="portrait">
+          <div className="portrait-wave" aria-hidden="true">
+            {Array.from({ length: 13 }, (_, index) => (
+              <span
+                key={index}
+                style={{
+                  height: 92 - Math.pow(Math.abs(index - 6), 1.6) * 2.8 + "%",
+                  animationDelay: -index * 0.35 + "s",
+                }}
               />
             ))}
-          </svg>
+          </div>
           <img src={photo} alt={profile.name} />
-          <div className="path foreground" aria-hidden="true" />
+          <span className="code-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span className="code-mark braces" aria-hidden="true">{"{}"}</span>
           {socialLinks.slice(0, 2).map((link) => (
             <a
-              className="satellite"
+              className="portrait-link"
               key={link.label}
               href={link.href}
               target="_blank"

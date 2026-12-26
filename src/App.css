@@ -590,97 +590,79 @@ ul {
   transform: scale(1.34);
   pointer-events: none;
 }
-.portrait {
-  background: var(--hero);
-}
-.portrait:before {
-  content: "";
+
+.portrait-wave {
   position: absolute;
-  width: 94%;
-  aspect-ratio: 1;
-  top: 51%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(currentColor 1px, transparent 1.2px) 0 0/5px 5px;
-  border-radius: 50%;
-  opacity: 0.46;
-}
-.path {
-  position: absolute;
-  top: 37%;
-  left: -9%;
-  width: 118%;
-  height: 33%;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  transform: rotate(calc(-24deg + var(--tilt, 0deg)));
-  transition: transform 0.45s ease-out;
-}
-.foreground {
-  clip-path: inset(50% 0 0);
-  color: var(--hot);
-}
-.burst {
-  position: absolute;
-  fill: var(--hot);
-  width: 27%;
-  top: 10%;
-  right: 0;
-  animation: sun-turn 24s linear infinite;
-}
-@keyframes sun-turn { to { transform: rotate(360deg); } }
-.satellite {
-  position: absolute;
-  top: 27%;
-  right: -5%;
+  inset: 4% 0 0;
   display: flex;
+  gap: 1%;
   align-items: center;
-  gap: 9px;
-  padding: 10px 17px;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 12px;
-  font-weight: 700;
-  transform: rotate(6deg);
-  transition: 0.25s;
+  transform: rotate(-9deg);
 }
-.satellite:last-child {
-  inset: auto auto 21% -4%;
-  background: var(--hot);
-  color: #160f2d;
-  transform: rotate(-6deg);
+.portrait-wave span {
+  flex: 1;
+  border-radius: 100px;
+  background: linear-gradient(#5841ed, #3922aa 45%, #15104d);
+  animation: wave 5s ease-in-out infinite alternate;
 }
-.satellite:hover {
-  transform: scale(1.08);
+[data-theme="dark"] .portrait-wave span {
+  background: linear-gradient(#a99aff, #624aff 55%, #3724b2);
 }
-.path::after {
-  content: "";
+@keyframes wave {
+  from { transform: translateY(-5%) scaleY(.9); }
+  to { transform: translateY(4%) scaleY(1.04); }
+}
+.code-mark {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 14px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: currentColor;
-  offset-path: ellipse(50% 50% at 50% 50%);
-  animation: trace 7s linear infinite;
+  top: 20%;
+  left: 7%;
+  font: 700 clamp(24px, 3.5vw, 58px)/1 var(--mono);
+  letter-spacing: -.12em;
+  color: white;
+  text-shadow: 0 3px 16px #20146566;
+  transform: rotate(-12deg);
+  animation: lift 3.5s ease-in-out infinite alternate;
 }
-.path:not(.foreground) { clip-path: inset(0 0 50%); }
-@keyframes trace { to { offset-distance: 100%; } }
-.satellite { animation: bob 4s ease-in-out infinite alternate; }
-.satellite:last-child { animation-delay: -3s; }
-@keyframes bob { to { translate: 0 -14px; } }
-.satellite:hover, .satellite:focus-visible { animation-play-state: paused; }
+.code-mark.braces {
+  inset: 55% 3% auto auto;
+  color: #ffac72;
+  transform: rotate(14deg);
+  animation-delay: -3s;
+}
+@keyframes lift { to { translate: 0 -12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .portrait-wave span, .code-mark { animation: none; }
+}
+.portrait-link {
+  position: absolute;
+  bottom: 10%;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 100px;
+  padding: 10px 16px;
+  background: #191534;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 6px 20px #140e4426;
+  transition: transform .2s;
+}
+.portrait-link:last-child {
+  left: 0;
+  right: auto;
+  background: white;
+  color: #191534;
+}
+.portrait-link:hover, .portrait-link:focus-visible { transform: translateY(-4px); }
 @media (max-width: 960px) {
   .hero-inner, .nav-inner { max-width: 100%; }
   .hero-title { font-size: min(8.6vw, 62px); }
   .hero-copy { padding: 20px 0 0; }
   .portrait { max-width: 480px; justify-self: center; width: 92%; }
-  .satellite { font-size: 13px; padding: 8px 12px; }
+  .portrait-link { font-size: 13px; padding: 8px 12px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .path { transform: rotate(-24deg); }
-}
+
 
 .stats {
   display: grid;
@@ -1502,6 +1484,16 @@ ul {
   border-top: 1px solid var(--border);
   padding: 28px 0;
 }
+
+.wordmark {
+  display: block;
+  width: 95%;
+  margin: 0 auto 24px;
+  font: 800 185px var(--font);
+  letter-spacing: -.03em;
+  fill: var(--text);
+}
+.wordmark tspan { fill: var(--flare); }
 
 .footer-inner {
   display: flex;
