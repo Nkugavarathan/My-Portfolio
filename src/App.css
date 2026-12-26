@@ -18,3 +18,4 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 #home{background:var(--hero);overflow:hidden}.cover{display:grid;grid-template-columns:52% 48%;min-height:clamp(560px,calc(100svh - 144px),920px)}.intro{align-self:center;padding:55px 0;position:relative;z-index:2}
 .byline{font-weight:600;display:flex;align-items:center;gap:14px;font-size:clamp(15px,1.35vw,22px)}.byline:before{content:"";width:36px;height:3px;background:var(--hot)}
 h1,h2,.signature{font-weight:800;letter-spacing:-.085em;line-height:.91}h1{font-size:min(9.45vw,146px);margin:.24em 0 .3em -.055em}h1 span,.signature span{color:var(--hot)}
+.deck{font-size:clamp(17px,1.4vw,23px);max-width:39ch;line-height:1.5}.deck strong{font-weight:600}
