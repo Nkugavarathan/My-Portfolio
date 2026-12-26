@@ -64,3 +64,4 @@ summary:after{content:"+";font-size:32px;text-align:center;transition:.25s}.proj
 .list-card li{border-top:1px solid var(--line);padding:18px 0;font-size:18px}.list-card:not(.wide) li{display:flex;gap:15px}.list-card:not(.wide) li:before{content:"✳";color:var(--hot);font-size:22px}
 .cert-grid{row-gap:0}.cert-link{display:flex;align-items:center;justify-content:space-between;gap:16px}.cert-name{font-weight:600}.cert-issuer{display:block;font:13px var(--mono);margin-top:5px}.cert-arrow{flex:none;font-size:26px;transition:.2s}.cert-link:hover svg{transform:translate(3px,-3px)}
 #contact,.footer{background:var(--hero)}.contact-info h2{margin:24px 0}.section-intro{font-size:21px;max-width:32ch}
+.contact-details{display:grid;gap:12px;margin:32px 0}.contact-details>*{display:flex;align-items:center;gap:12px}.contact-details a:hover{text-decoration:underline}
