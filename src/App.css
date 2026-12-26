@@ -7,7 +7,6 @@
   --wash: #201e43;
   --sky: #112341;
   --pattern: #b7b2ff40;
-  --flare: #ff805e;
   --bg: #070a12;
   --bg-elev: #0d1220;
   --surface: rgba(255, 255, 255, 0.035);
@@ -46,7 +45,6 @@
   --wash: #d7d1ff;
   --sky: #dbe8ff;
   --pattern: #43389640;
-  --flare: #ff5934;
   --bg: #f6f7fb;
   --bg-elev: #ffffff;
   --surface: #ffffff;
@@ -688,11 +686,6 @@ ul {
 #skills::before {
   mask-image: radial-gradient(ellipse 360px 320px at 50% 345px, black, transparent);
 }
-.section .eyebrow::after {
-  background: var(--flare);
-  height: 2px;
-  width: 42px;
-}
 .section .card, .contact-card {
   box-shadow: 0 14px 44px -28px #20196045;
 }
@@ -715,12 +708,6 @@ ul {
   letter-spacing: 0.04em;
 }
 
-.eyebrow::after {
-  content: "";
-  width: 32px;
-  height: 1px;
-  background: var(--border-strong);
-}
 
 
 .section-title {
