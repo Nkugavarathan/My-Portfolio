@@ -6,3 +6,4 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:none}but
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}.skip{position:fixed;top:-100px;left:5%;z-index:20;padding:12px;background:var(--paper)}.skip:focus{top:10px}
 .mono,.eyebrow,.card-label,.folio{font:500 .78rem/1.6 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.btn,.icon-btn,.nav-toggle,.theme-toggle{display:inline-flex;justify-content:center;align-items:center;gap:10px;border-radius:99px;border:1px solid currentColor;padding:12px 22px;font-weight:600;font-size:15px;transition:.2s}
