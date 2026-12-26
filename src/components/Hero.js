@@ -28,6 +28,9 @@ export default function Hero(){
  </div>
  <div className="portrait">
  <div className="path" aria-hidden="true"/>
+ <svg className="burst" viewBox="-50 -50 100 100" aria-hidden="true">
+ {Array.from({length:12},(_,i)=><rect key={i} x="-4" y="-50" width="8" height="100" transform={"rotate("+i*15+")"}/>)}
+ </svg>
  <img src={photo} alt={profile.name} />
  <div className="path foreground" aria-hidden="true"/>
  </div>
