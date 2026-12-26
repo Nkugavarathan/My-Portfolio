@@ -27,13 +27,20 @@ function Navbar() {
   }, [])
 
   useEffect(() => {
-    const sections = ["home", ...links.map(link => link.id)].map(id => document.getElementById(id)).filter(Boolean)
+    const sections = ["home", ...links.map((link) => link.id)]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean)
     const update = () => {
-      const current = sections.filter(section => section.getBoundingClientRect().top <= window.innerHeight * .4).pop()
+      const current = sections
+        .filter(
+          (section) =>
+            section.getBoundingClientRect().top <= window.innerHeight * 0.4,
+        )
+        .pop()
       setActive(current?.id || "home")
     }
     update()
-    window.addEventListener("scroll", update, {passive:true})
+    window.addEventListener("scroll", update, { passive: true })
     window.addEventListener("resize", update)
     return () => {
       window.removeEventListener("scroll", update)
@@ -43,7 +50,7 @@ function Navbar() {
 
   useEffect(() => {
     if (!open) return
-    const close = e => {
+    const close = (e) => {
       if (e.key === "Escape" || window.innerWidth > 940) setOpen(false)
     }
     window.addEventListener("keydown", close)
@@ -83,7 +90,9 @@ function Navbar() {
           <button
             className="theme-toggle"
             onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
             title={theme === "dark" ? "Light mode" : "Dark mode"}
           >
             {theme === "dark" ? <FiSun /> : <FiMoon />}
