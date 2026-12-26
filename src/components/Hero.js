@@ -36,6 +36,7 @@ export default function Hero(){
  </svg>
  <img src={photo} alt={profile.name} />
  <div className="path foreground" aria-hidden="true"/>
+ {socialLinks.slice(0,2).map(link=><a className="satellite" key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.icon}{link.label} ↗</a>)}
  </div>
  </div>
  </section>
