@@ -40,3 +40,4 @@ h1,h2,.signature{font-weight:800;letter-spacing:-.085em;line-height:.91}h1{font-
 .edu-item{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:20px}.edu-item+.edu-item{margin-top:24px}.edu-item strong{font-size:1.18rem;line-height:1.35}
 #experience{background:#1b1637;color:#faf9ff;--line:#ffffff3d}.job-card{grid-template-columns:38% 1fr;gap:0 8%;border-top:1px solid var(--line);padding-top:42px}
 .job-head h3{font-size:clamp(32px,3.4vw,56px);letter-spacing:-.06em;line-height:1.08}.accent{color:#bcb2ff;font-size:23px;margin:14px 0}.job-period{margin-bottom:28px}
+.job-points li{padding-left:32px;position:relative;font-size:18px;margin-bottom:20px}.job-points li:before{content:"↗";position:absolute;left:0;color:#ff7959}
