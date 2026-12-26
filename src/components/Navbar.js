@@ -27,19 +27,18 @@ function Navbar() {
   }, [])
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        })
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    )
-    ;["home", ...links.map((l) => l.id)].forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-    return () => observer.disconnect()
+    const sections = ["home", ...links.map(link => link.id)].map(id => document.getElementById(id)).filter(Boolean)
+    const update = () => {
+      const current = sections.filter(section => section.getBoundingClientRect().top <= window.innerHeight * .4).pop()
+      setActive(current?.id || "home")
+    }
+    update()
+    window.addEventListener("scroll", update, {passive:true})
+    window.addEventListener("resize", update)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
   }, [])
 
   useEffect(() => {
