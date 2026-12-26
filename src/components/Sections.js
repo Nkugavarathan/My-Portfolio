@@ -13,6 +13,7 @@ import {
 import { Section, Reveal, Chip, Rich } from "./ui"
 import {
   profile,
+  stats,
   education,
   experience,
   projects,
@@ -28,7 +29,8 @@ import { useTheme } from "../theme"
 export function About() {
   return (
     <Section id="about" eyebrow="01" title="About me">
-      <div className="about-grid">
+      <div className="stats">{stats.map(stat=><div key={stat.label}><b>{stat.value}</b>{stat.label}</div>)}</div>
+<div className="about-grid">
         <Reveal className="about-text">
           {profile.summary.map((p) => (
             <p key={p}>
