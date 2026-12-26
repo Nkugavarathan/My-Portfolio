@@ -191,15 +191,12 @@ export function Contact() {
     <section id="contact" className="section">
       <div className="container">
         <Reveal className="contact-card">
-          <div className="bg-blob bg-blob-contact" aria-hidden="true" />
           <div className="contact-grid">
             <div className="contact-info">
               <span className="eyebrow">06</span>
-              <h2 className="section-title">Get in touch</h2>
+              <h2 className="section-title">Let’s talk.</h2>
               <p className="section-intro">
-                Have a <strong className="hl">job opportunity</strong>, a{" "}
-                <strong className="hl">project</strong> or a question? Send me a
-                message and I'll get back to you within 1 working day.
+                Have a project or a role in mind? I’ll reply within one working day.
               </p>
               <div className="contact-details">
                 <a href={profile.socials.email}>
