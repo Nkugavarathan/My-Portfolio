@@ -43,7 +43,16 @@ function Navbar() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : ""
+    if (!open) return
+    const close = e => {
+      if (e.key === "Escape" || window.innerWidth > 940) setOpen(false)
+    }
+    window.addEventListener("keydown", close)
+    window.addEventListener("resize", close)
+    return () => {
+      window.removeEventListener("keydown", close)
+      window.removeEventListener("resize", close)
+    }
   }, [open])
 
   return (
