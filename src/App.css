@@ -1118,15 +1118,6 @@ ul {
   12% { offset-distance: 100%; opacity: 1; }
   12.5%, 100% { offset-distance: 100%; opacity: 0; }
 }
-.stack-node, .stack-end {
-  animation: stack-arrival var(--cycle) ease-out infinite;
-  /* The leading edge reaches its card 12% of a cycle after launch. */
-  animation-delay: calc(var(--step) * var(--step-time) + var(--cycle) * .12);
-}
-@keyframes stack-arrival {
-  0% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), 0 0 22px var(--ring), inset 0 0 16px var(--accent-soft); }
-  4%, 100% { border-color: var(--border-strong); box-shadow: none; }
-}
 
 .stack-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .stack-node, .stack-end {
