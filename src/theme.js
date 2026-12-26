@@ -28,7 +28,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f7fb" : "#070a12")
+    if (meta) meta.setAttribute("content", theme === "light" ? "#baafff" : "#29224e")
   }, [theme])
 
   // Follow OS changes until the visitor picks a theme themselves
