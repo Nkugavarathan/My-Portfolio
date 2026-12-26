@@ -54,3 +54,4 @@ summary:after{content:"+";font-size:32px;text-align:center;transition:.25s}.proj
 .ring:first-of-type{inset:22%;--duration:26s;--direction:reverse}.ring:last-child{--duration:46s;--direction:normal}
 .ring span{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);background:var(--paper);border:1px solid var(--line);border-radius:50%;width:clamp(40px,5vw,76px);aspect-ratio:1;font-size:clamp(21px,2.4vw,38px)}
 .ring span:hover,.tech-tile:hover svg{color:var(--brand);background:#191534}.ring span:hover{--text:white}
+@keyframes spin{to{transform:rotate(360deg)}}.ring,.ring svg{animation:spin var(--duration) linear infinite var(--direction)}
