@@ -25,3 +25,4 @@ h1,h2,.signature{font-weight:800;letter-spacing:-.085em;line-height:.91}h1{font-
 .portrait:before{content:"";position:absolute;width:94%;aspect-ratio:1;top:51%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(currentColor 1px,transparent 1.2px) 0 0/5px 5px;border-radius:50%;opacity:.46}
 .path{position:absolute;top:37%;left:-9%;width:118%;height:33%;border:1.5px solid currentColor;border-radius:50%;transform:rotate(calc(-24deg + var(--tilt,0deg)));transition:transform .45s ease-out}
 .foreground{clip-path:inset(50% 0 0);color:white;mix-blend-mode:difference}
+.burst{position:absolute;fill:var(--hot);width:27%;top:10%;right:0;transition:transform .7s}.portrait:hover .burst{transform:rotate(44deg)}
