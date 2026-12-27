@@ -114,3 +114,13 @@ function expertise(q) {
   if (/skills?|stack|technologies|programming languages|frameworks|tools|expertise/.test(q))
     return reply(skills.map(g => "**" + g.group + "**\n" + g.items.join(", ")).join("\n\n"), ["Engineering practices", "Featured projects"])
 }
+
+function technology(q) {
+  const category = categories.slice(1).find(c => contains(q, c))
+  if (category) return listing(byCategory(category), category + " ")
+  const tech = [...new Set(projects.flatMap(p => p.tech))].sort((a,b) => b.length - a.length)
+    .find(t => contains(q, t.replace(/ \d+$/, "")))
+  if (tech) return listing(projects.filter(p => p.tech.includes(tech)), tech + " ")
+  const skill = skills.flatMap(g => g.items).find(t => contains(q, t))
+  if (skill) return reply(name + " lists **" + skill + "** among his skills.", ["Skills", "Experience"])
+}
