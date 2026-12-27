@@ -105,3 +105,12 @@ function highlights(q) {
   if (/achievement|award|hackathon|hackx|xtreme/.test(q)) return reply(bullets(achievements), ["Leadership", "Certifications"])
   if (/leader|volunteer|ieee|cricket|seds|pearlhack|extracurricular/.test(q)) return reply(bullets(leadership), ["Achievements"])
 }
+
+function expertise(q) {
+  const group = skills.find(g => clean(g.group).split(" ").some(w => contains(q, w) || contains(q, w.replace(/s$/, ""))))
+  if (group) return reply("**" + group.group + "**\n" + group.items.join(", "), ["Skills", "Projects"])
+  if (/practices|principles|architecture|patterns|oop|agile|system design/.test(q))
+    return reply("**Engineering practices**\n" + practices.join(", "), ["ConstructFlow", "POS System"])
+  if (/skills?|stack|technologies|programming languages|frameworks|tools|expertise/.test(q))
+    return reply(skills.map(g => "**" + g.group + "**\n" + g.items.join(", ")).join("\n\n"), ["Engineering practices", "Featured projects"])
+}
