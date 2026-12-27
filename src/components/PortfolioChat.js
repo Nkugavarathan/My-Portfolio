@@ -126,7 +126,6 @@ function Composer({ input, ask, busy }) {
         }} />
       <button aria-label="Send message" disabled={busy || !draft.trim()}><FiArrowUp /></button>
     </form>
-    <small>Unmatched questions and project titles may go to Gemini. Avoid private details.</small>
   </div>
 }
 
