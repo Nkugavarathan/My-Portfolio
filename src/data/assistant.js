@@ -63,3 +63,8 @@ function smallTalk(q) {
     return reply("You’re welcome! Anything else you’d like to explore?", start)
   if (/^(bye|goodbye|see you|good night)\b/.test(q)) return reply("Thanks for visiting. Have a great day!")
 }
+
+function help(q) {
+  if (/who are you|your name|what can you do|are you (a |an )?(bot|ai|human)|how do you work|privacy|^help$/.test(q))
+    return reply("I’m " + name + "’s portfolio guide. I match questions to public information on this site, right in your browser. Try asking about a project, then ask for its stack or demo.", start)
+}
