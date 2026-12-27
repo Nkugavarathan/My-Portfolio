@@ -22,3 +22,9 @@ test.each(projects)("retrieves $title by name", p => {
 test.each(["full-stack", "full stack", "fullstack"])("explains %s work", phrase => {
   expect(answer("What is your " + phrase + " experience?").text).toContain("Airentosoft")
 })
+
+test("continues from a filtered list", () => {
+  const list = answer("Java projects")
+  const result = answer("the second one", list.context)
+  expect(answer("What stack did it use?", result.context).text).toContain("Bucket4j")
+})
