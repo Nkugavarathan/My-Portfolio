@@ -37,3 +37,7 @@ test("distinguishes missing and available demos", () => {
 test("compares project technologies", () => {
   expect(answer("Compare CineBook and ConstructFlow").text).toContain("Shared tools**  Java, Spring Boot")
 })
+
+test("includes every credential link", () => {
+  expect(answer("Certifications").links.map(pair => pair[1])).toEqual(certifications.map(c => c.url))
+})
