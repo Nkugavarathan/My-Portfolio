@@ -18,3 +18,7 @@ test.each(projects)("retrieves $title by name", p => {
   expect(result.text).toContain(p.description)
   if (p.highlight) expect(result.text).toContain(p.highlight)
 })
+
+test.each(["full-stack", "full stack", "fullstack"])("explains %s work", phrase => {
+  expect(answer("What is your " + phrase + " experience?").text).toContain("Airentosoft")
+})
