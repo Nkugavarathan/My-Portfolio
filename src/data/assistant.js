@@ -41,3 +41,11 @@ function detail(p, q) {
   return reply("**" + p.title + "** · " + p.subtitle + "\n\n" + body,
     ["More projects", "Work experience"], links, p)
 }
+
+function listing(list, label = "") {
+  if (!list.length) return reply("I couldn’t find a matching project in this portfolio.", start)
+  if (list.length === 1) return detail(list[0], "")
+  return reply("Here are " + list.length + " " + label + "projects you can explore.\n\n" +
+    bullets(list.map(p => "**" + p.title + "** — " + p.subtitle)),
+    list.map(p => p.title), [], list)
+}
