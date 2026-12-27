@@ -13,3 +13,15 @@
   box-shadow:0 0 0 6px var(--bg-elev),0 0 0 9px var(--ring),0 12px 36px #26156669;
 }
 .pc-launch:hover { filter:brightness(1.12) }
+
+.pc-panel:not([hidden]) {
+  position:absolute; right:0; bottom:80px; display:flex; flex-direction:column;
+  width:min(454px, calc(100vw - 48px)); height:min(626px, calc(100dvh - 124px));
+  padding:0; margin:0; overflow:hidden; background:var(--bg-elev);
+  border:1px solid var(--border-strong); border-radius:26px; box-shadow:var(--shadow);
+}
+.pc-panel.pc-wide { width:min(760px, calc(100vw - 48px)); height:calc(100dvh - 124px) }
+.pc-log {
+  position:relative; flex:1; overflow:auto; overscroll-behavior:contain;
+  padding:16px; scrollbar-width:thin; overflow-wrap:anywhere;
+}
