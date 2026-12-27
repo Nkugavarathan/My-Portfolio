@@ -40,3 +40,41 @@ test("launch, ask, expand, minimize, resume and clear", () => {
     delete global.IS_REACT_ACT_ENVIRONMENT
   }
 })
+
+test("local questions skip Gemini and reset cancels an unanswered request", async () => {
+  global.IS_REACT_ACT_ENVIRONMENT = true
+  const original = global.fetch
+  let resolve
+  global.fetch = jest.fn(() => new Promise(done => { resolve = done }))
+  const host = document.createElement("div")
+  const root = createRoot(host)
+  function submit(value) {
+    const field = host.querySelector("textarea")
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(field, value)
+      field.dispatchEvent(new Event("input", { bubbles: true }))
+    })
+    act(() => host.querySelector("form button").click())
+  }
+  try {
+    act(() => root.render(<PortfolioChat />))
+    act(() => host.querySelector(".pc-launch").click())
+    submit("CineBook")
+    expect(global.fetch).not.toHaveBeenCalled()
+    submit("How would you adapt it for a larger team?")
+    const [url, options] = global.fetch.mock.calls[0]
+    expect(url).toBe("/api/chat")
+    expect(JSON.parse(options.body).projects).toEqual(["CineBook"])
+    act(() => host.querySelector('[aria-label="New chat"]').click())
+    expect(options.signal.aborted).toBe(true)
+    await act(async () => { resolve({ ok: true, json: async () => ({ text: "stale answer" }) }) })
+    expect(host.textContent).not.toContain("stale answer")
+    global.fetch.mockResolvedValueOnce({ ok: false })
+    await act(async () => { submit("How would you adapt it?") })
+    expect(host.textContent).toContain("Gemini is unavailable")
+  } finally {
+    act(() => root.unmount())
+    global.fetch = original
+    delete global.IS_REACT_ACT_ENVIRONMENT
+  }
+})
