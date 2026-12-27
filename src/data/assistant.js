@@ -93,3 +93,15 @@ function background(q) {
   if (/location|based|where.*(from|live|located)|country|colombo/.test(q))
     return reply(name + " is based in **" + profile.location + "**.", ["Contact", "Education"])
 }
+
+function highlights(q) {
+  if (/certif|credential|badge|coursera|udemy/.test(q)) {
+    const filtered = certifications.filter(c => clean(c.name + " " + c.issuer).split(" ")
+      .some(word => word.length > 2 && !["and", "the", "with", "for"].includes(word) && contains(q, word)))
+    const list = filtered.length ? filtered : certifications
+    return reply("Select a credential to view it on the issuer’s site.", ["Education", "Skills"],
+      list.map(c => [c.name + " · " + c.issuer, c.url]))
+  }
+  if (/achievement|award|hackathon|hackx|xtreme/.test(q)) return reply(bullets(achievements), ["Leadership", "Certifications"])
+  if (/leader|volunteer|ieee|cricket|seds|pearlhack|extracurricular/.test(q)) return reply(bullets(leadership), ["Achievements"])
+}
