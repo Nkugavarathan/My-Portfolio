@@ -28,3 +28,16 @@ const aliases = {
 }
 const namedProjects = q => projects.filter(p =>
   [p.title, ...(aliases[p.title] || [])].some(t => contains(q, t)))
+
+function detail(p, q) {
+  const links = [["GitHub", p.github], ["Watch demo", p.demo], ["Live site", p.live]].filter(([, url]) => url)
+  const stack = "**Stack**  " + p.tech.join(", ")
+  let body = [p.description, p.highlight, stack].filter(Boolean).join("\n\n")
+  if (/\b(stack|technologies|tech|frameworks|languages)\b/.test(q)) body = stack
+  else if (/\b(demo|video|live|github|repo|source|link)\b/.test(q)) {
+    const missing = (/demo|video/.test(q) && !p.demo) || (/github|repo|source/.test(q) && !p.github) || (/live/.test(q) && !p.live)
+    body = missing ? "That link isn’t listed. Here’s what’s available." : "Here’s where you can explore it."
+  }
+  return reply("**" + p.title + "** · " + p.subtitle + "\n\n" + body,
+    ["More projects", "Work experience"], links, p)
+}
