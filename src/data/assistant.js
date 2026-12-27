@@ -86,3 +86,10 @@ function work(q) {
     return reply(experience.map(j => "**" + j.role + "** at " + j.company + "\n" + j.period + " · " + j.duration +
       "\n\n" + bullets(j.points)).join("\n\n"), ["Full Stack projects", "Education", "Resume"])
 }
+
+function background(q) {
+  if (/education|university|college|school|degree|study|studying|studies|academic|sabaragamuwa|hartley|undergraduate/.test(q))
+    return reply(education.map(e => "**" + e.title + "**\n" + e.place + " · " + e.period).join("\n\n"), ["Certifications", "Achievements"])
+  if (/location|based|where.*(from|live|located)|country|colombo/.test(q))
+    return reply(name + " is based in **" + profile.location + "**.", ["Contact", "Education"])
+}
