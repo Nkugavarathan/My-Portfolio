@@ -54,7 +54,7 @@ test("local questions skip Gemini and reset cancels an unanswered request", asyn
       Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(field, value)
       field.dispatchEvent(new Event("input", { bubbles: true }))
     })
-    act(() => host.querySelector("form button").click())
+    act(() => host.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })))
   }
   try {
     act(() => root.render(<PortfolioChat />))
