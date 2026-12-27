@@ -25,3 +25,10 @@ test("extracts only final model text", () => {
   assert.equal(extractText({ status: "failed", steps }), "")
   assert.equal(extractText({ outputs: content }), "answer")
 })
+
+test("rate limit resets after a minute", () => {
+  for (let i = 0; i < 8; i++) assert.ok(allow("a", 0))
+  assert.equal(allow("a", 1), false)
+  assert.ok(allow("b", 1))
+  assert.ok(allow("a", 60000))
+})
