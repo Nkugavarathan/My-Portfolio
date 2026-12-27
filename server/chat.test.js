@@ -67,3 +67,11 @@ test("sends grounded non-stored request to Gemini", async t => {
   })
   assert.deepEqual((await request()).body, { text: "My experience" })
 })
+
+test("does not expose exception details", async t => {
+  process.env.GEMINI_API_KEY = "mock"
+  t.mock.method(global, "fetch", async () => { throw new Error("sensitive") })
+  const result = await request()
+  assert.equal(result.code, 502)
+  assert.deepEqual(result.body, { error: "Chat unavailable" })
+})
