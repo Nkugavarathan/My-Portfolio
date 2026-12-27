@@ -1,0 +1,15 @@
+.pc {
+  position:fixed; right:24px; bottom:24px; z-index:80;
+  color:var(--text); font: 14px/1.55 var(--font);
+}
+.pc button, .pc a {
+  display:inline-flex; align-items:center; justify-content:center;
+  color:inherit; background:none; border:none; font:inherit; cursor:pointer;
+}
+.pc button:focus-visible, .pc a:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+.pc .pc-launch {
+  width:60px; height:60px; border-radius:50%; font-size:29px;
+  background:linear-gradient(140deg,#9272ff,#4c27c6); color:white;
+  box-shadow:0 0 0 6px var(--bg-elev),0 0 0 9px var(--ring),0 12px 36px #26156669;
+}
+.pc-launch:hover { filter:brightness(1.12) }
