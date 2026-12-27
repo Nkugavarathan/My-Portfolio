@@ -79,3 +79,46 @@ function Composer({ input, ask }) {
     <small>Public portfolio data · Messages stay in this tab</small>
   </div>
 }
+
+export default function PortfolioChat() {
+  const [open, setOpen] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const [turns, setTurns] = useState([])
+  const [session, setSession] = useState(0)
+  const launcher = useRef(null)
+  const input = useRef(null)
+  const history = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const log = history.current
+    log.scrollTop = turns.length ? log.lastElementChild.offsetTop - 12 : 0
+    input.current.focus({ preventScroll: true })
+  }, [turns, open, session])
+
+  function ask(question) {
+    setTurns(previous => [...previous, { question, ...answer(question, previous[previous.length - 1]?.context) }])
+  }
+  function close() {
+    setOpen(false)
+    launcher.current.focus()
+  }
+
+  return <div className="pc" onKeyDown={e => { if (e.key === "Escape") close() }}>
+    <button ref={launcher} className="pc-launch" aria-expanded={open}
+      aria-label={open ? "Close portfolio chat" : "Ask My Portfolio"}
+      onClick={() => open ? close() : setOpen(true)}>
+      {open ? <FiX /> : <RiRobot2Line />}
+    </button>
+    <section hidden={!open} className={"pc-panel" + (expanded ? " pc-wide" : "")}
+      role="dialog" aria-label="Ask My Portfolio">
+      <Header expanded={expanded} toggle={() => setExpanded(!expanded)}
+        reset={() => { setTurns([]); setSession(session + 1) }} close={close} />
+      <div className="pc-log" ref={history} role="log" aria-label="Conversation" tabIndex={0}>
+        {!turns.length && <Welcome ask={ask} />}
+        {turns.map((turn, i) => <Turn key={i} turn={turn} latest={i === turns.length - 1} ask={ask} />)}
+      </div>
+      <Composer key={session} input={input} ask={ask} />
+    </section>
+  </div>
+}
