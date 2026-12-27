@@ -28,3 +28,8 @@ test("continues from a filtered list", () => {
   const result = answer("the second one", list.context)
   expect(answer("What stack did it use?", result.context).text).toContain("Bucket4j")
 })
+
+test("distinguishes missing and available demos", () => {
+  expect(answer("demo", answer("POS").context).text).toContain("isn’t listed")
+  expect(answer("demo", answer("CineBook").context).links.flat()).toContain(projects[0].demo)
+})
