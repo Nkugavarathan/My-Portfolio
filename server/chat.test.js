@@ -16,3 +16,12 @@ test("only known project names reach the model", () => {
     { question: "Hi", currentProjects: ["CineBook"] })
   for (const question of ["", " ", null, {}, "x".repeat(601)]) assert.equal(readQuestion({ question }), null)
 })
+
+test("extracts only final model text", () => {
+  const content = [{ type: "text", text: "answer" }]
+  const steps = [{ type: "thought", content }, { type: "model_output", content }]
+  assert.equal(extractText({ steps }), "answer")
+  assert.equal(extractText({ steps: steps.slice(0, 1) }), "")
+  assert.equal(extractText({ status: "failed", steps }), "")
+  assert.equal(extractText({ outputs: content }), "answer")
+})
