@@ -146,7 +146,7 @@ function followUp(q, context) {
 function overview(q) {
   if (/how many projects|stats|statistics|numbers/.test(q))
     return reply(bullets(stats.map(s => s.value + " · " + s.label)) + "\n\n" + projects.length + " projects are listed here.", ["Projects"])
-  if (/about|introduce|who is|who s|profile|bio\b|summary|tell me about yourself|kugavarathan|strength|interest|why.*hire|background|role/.test(q))
+  if (/^about$|introduce|who is|whos|profile|bio\b|summary|about (you|yourself|him)$|kugavarathan|strength|interest|why.*hire|background|role/.test(q))
     return reply("**" + profile.name + "** · " + profile.role + "\n" + profile.location +
       "\n\n" + [profile.tagline, ...profile.summary].join("\n\n"), start)
 }
@@ -168,7 +168,13 @@ export function answer(input, context = null) {
   if (/why.*hire|how many projects/.test(q)) return overview(q)
   if (/\b(featured|best|top)\b/.test(q)) return listing(projects.filter(p => p.featured), "featured ")
   if (/\b(demos?|videos?|live sites?)\b/.test(q)) return listing(projects.filter(p => /live/.test(q) ? p.live : p.demo))
-  const info = contact(q) || work(q) || technology(q) || expertise(q) || overview(q) || feature(q)
+  if (/\bprojects?\b/.test(q) && !/experience/.test(q)) {
+    const match = technology(q) || feature(q)
+    if (match) return match
+    if (!q.replace(/\b(what|which|are|the|all|of|your|his|projects?|tell|about|me|show|list|have|you|he|has|built|done|worked|on|more|can|please|some|do|did)\b/g, "").trim())
+      return listing(projects)
+  }
+  const info = contact(q) || work(q) || technology(q) || expertise(q) || feature(q) || overview(q)
   if (info) return info
   if (/^(show |list |show me |what are |tell me about )?(all |more |your |his |the )*(projects?|portfolio|what have you built)$/.test(q))
     return listing(projects)
