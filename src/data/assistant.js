@@ -609,7 +609,7 @@ export function answer(input, context = null) {
   if (/\b(contact|email|phone|whatsapp|cv|resume|your github|your linkedin)\b/.test(q))
     return contact(q)
   // A new topic takes precedence over words like "stack" from a previous turn.
-  if (/\b(fullstack|internship|education|experience|skills|career|your background|your role|hire|personal|your stack|your tech stack)\b/.test(q)) {
+  if (/\b(fullstack|internship|education|experience|skills|career|your background|your roles?|looking for|open to|hire|personal|your stack|your tech stack)\b/.test(q)) {
     const personal = visitorAnswer(q) || background(q) || work(q)
     if (personal) return personal
     if (/\b(your stack|your tech stack|skills)\b/.test(q)) return expertise(q)
