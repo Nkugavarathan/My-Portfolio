@@ -78,3 +78,11 @@ function contact(q) {
       "\n\nFor current availability, please ask him directly.", ["Resume", "Work experience"],
       social.length ? social : Object.entries(profile.socials))
 }
+
+function work(q) {
+  if (/fullstack/.test(q) && /experience|background|work|developer/.test(q))
+    return reply(name + " builds React and Next.js interfaces with Java/Spring Boot and MERN backends. During his internship at " + job.company + ", he built a booking engine and connected its frontend to ASP.NET Core APIs.\n\nFor a concrete example, CineBook combines React, Spring Boot, MySQL and Stripe.", ["CineBook", "Full Stack projects", "Internship"])
+  if (/\b(experience|internship|intern|airentosoft|company|employment|employer|career|worked|work history|work)\b/.test(q))
+    return reply(experience.map(j => "**" + j.role + "** at " + j.company + "\n" + j.period + " · " + j.duration +
+      "\n\n" + bullets(j.points)).join("\n\n"), ["Full Stack projects", "Education", "Resume"])
+}
