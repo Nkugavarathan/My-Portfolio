@@ -131,3 +131,14 @@ function compare(list) {
     "\n" + p.tech.join(", ")).join("\n\n") + (common.length ? "\n\n**Shared tools**  " + common.join(", ") : ""),
     list.map(p => p.title), [], list)
 }
+
+function followUp(q, context) {
+  if (Array.isArray(context)) {
+    const index = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"]
+      .findIndex((word, i) => contains(q, word) || q === String(i + 1))
+    if (context[index]) return detail(context[index], q)
+    if (/compare|difference/.test(q)) return compare(context.slice(0, 2))
+  } else if (context && /\b(it|its|this project|that one|demo|video|repo|source|github|stack|technologies|features|show more|tell me more|link|live site)\b/.test(q)) {
+    return detail(context, q)
+  }
+}
