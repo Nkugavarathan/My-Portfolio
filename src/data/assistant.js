@@ -105,7 +105,7 @@ export const visitorQuestions = [
   {
     question: "Internship AI work",
     match: /internship ai|ai.*(internship|airentosoft)|\brag\b|blog cms|gemini.*work/,
-    response: `During my internship, I contributed to a chatbot that used retrieval-augmented generation with the Gemini API. That means it could retrieve relevant information before generating a reply.\n\nI also contributed to an AI-powered blog CMS using Next.js, Express.js and Firebase. This portfolio guide runs locally using predefined answers.`,
+    response: `During my internship, I contributed to a chatbot that used retrieval-augmented generation with the Gemini API. That means it could retrieve relevant information before generating a reply.\n\nI also contributed to an AI-powered blog CMS using Next.js, Express.js and Firebase. This guide starts with my portfolio and can ask Gemini about unmatched questions.`,
     suggestions: ["AI projects", "How does this chat work?", "Internship"],
   },
   {
@@ -177,7 +177,7 @@ export const visitorQuestions = [
   {
     question: "How does this chat work?",
     match: /how does this chat|how does this bot|are you real|are you chatgpt|what can i ask|what can you answer|how to use|who made this|is this ai|are you using gemini/,
-    response: `This is an automated portfolio guide. I use first-person answers based on the information published here. Your messages are matched locally in this tab.\n\nTry “Why hire you?” or “Show me Java projects”. After a list, you can say “the second one”.`,
+    response: `This is an automated portfolio guide. I use first-person answers based on the information published here. I check local answers first. Unmatched questions and related project titles may be sent to Gemini. Please leave out private information.\n\nTry “Why hire you?” or “Show me Java projects”. After a list, you can say “the second one”.`,
     suggestions: ["About me", "Java projects", "Contact"],
   },
   {
@@ -364,7 +364,7 @@ export const projectQuestions = {
     {
       question: "What can it generate?",
       match: /generate|images?|text|openai/,
-      response: "I built a MERN chatbot that generates text and images with the OpenAI API. It’s a separate project from this portfolio guide, which answers locally.",
+      response: "I built a MERN chatbot that generates text and images with the OpenAI API. It’s a separate project from this portfolio guide, which checks local answers before asking Gemini.",
     },
     {
       question: "How do users sign in?",
@@ -456,7 +456,7 @@ function smallTalk(q) {
 
 function help(q) {
   if (/what can you do|are you (a |an )?(bot|ai|human)|how do you work|privacy|^help$/.test(q))
-    return reply("I’m " + name + "’s portfolio guide. I match questions to public information on this site, right in your browser. Try asking about a project, then ask for its stack or demo.", start)
+    return reply("I’m " + name + "’s portfolio guide. I check local answers first. Unmatched questions and related project titles may go to Gemini. Try asking about a project, then ask for its stack or demo.", start)
 }
 
 function contact(q) {
@@ -597,8 +597,18 @@ function clarify(q) {
     return reply("You’re on my portfolio now. You can explore my work here or open a live project.", ["Project overview", "Live projects", "Contact"])
 }
 
+function unmatched() {
+  return {
+    ...reply("I couldn’t find a direct answer in my portfolio. Try a project or contact me for more detail.", ["Featured projects", "Skills", "Contact"]),
+    needsGemini: true,
+  }
+}
+
 export function answer(input, context = null) {
   const q = normalizeQuestion(input)
+  // Avoid generic project descriptions when the visitor asks for a new synthesis.
+  if (/\b(trade offs?|tradeoffs?|transferable|job description|business impact|hypothetical|adapt|redesign|prioriti[sz]e|pitch yourself|case study|how would|what would|could you apply|relevant to|fit for)\b/.test(q))
+    return unmatched()
   const named = namedProjects(q)
   if (named.length > 1) return compare(named)
   if (named.length === 1) return detail(named[0], q)
@@ -630,5 +640,5 @@ export function answer(input, context = null) {
   if (info) return info
   if (/^(show |list |show me |what are |tell me about )?(all |more |your |his |the )*(projects?|portfolio|what have you built)$/.test(q))
     return listing(projects)
-  return reply("I couldn’t find that in my portfolio. Try a project name or a tool like Spring Boot. You can also contact me directly.", ["Featured projects", "Skills", "Contact"])
+  return unmatched()
 }
