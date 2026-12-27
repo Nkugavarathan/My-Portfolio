@@ -9,3 +9,9 @@ test("React includes versioned tags and excludes Next-only entries", () => {
 test("AI requires an AI integration", () => {
   expect(byCategory("AI").map(p => p.title)).toEqual(["FitGenius", "AI Career Coach", "AI Chatbot"])
 })
+
+test("Full Stack includes MERN and Java apps", () => {
+  for (const project of [...byCategory("Java"), ...byCategory("MERN")]) {
+    expect(byCategory("Full Stack")).toContain(project)
+  }
+})
