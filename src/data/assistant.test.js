@@ -12,3 +12,9 @@ test("answers the Java project question", () => {
   expect(answer("What Java projects have you built?").suggestions)
     .toEqual(["CineBook", "POS System", "ConstructFlow", "FitGenius"])
 })
+
+test.each(projects)("retrieves $title by name", p => {
+  const result = answer("Tell me about " + p.title)
+  expect(result.text).toContain(p.description)
+  if (p.highlight) expect(result.text).toContain(p.highlight)
+})
