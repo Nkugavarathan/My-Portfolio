@@ -32,3 +32,23 @@ test("rate limit resets after a minute", () => {
   assert.ok(allow("b", 1))
   assert.ok(allow("a", 60000))
 })
+
+async function request(overrides = {}) {
+  const res = {
+    setHeader() {},
+    status(code) { this.code = code; return this },
+    json(body) { this.body = body },
+  }
+  await chat({ method: "POST", headers: { "content-type": "application/json" },
+    body: { question: "How would you fit our team?" }, ...overrides }, res)
+  return res
+}
+
+delete process.env.GEMINI_API_KEY
+test("rejects invalid requests before reaching Gemini", async () => {
+  assert.equal((await request({ method: "GET" })).code, 405)
+  assert.equal((await request({ headers: {} })).code, 415)
+  assert.equal((await request({ headers: { "sec-fetch-site": "cross-site" } })).code, 403)
+  assert.equal((await request({ body: {} })).code, 400)
+  assert.equal((await request()).code, 503)
+})
