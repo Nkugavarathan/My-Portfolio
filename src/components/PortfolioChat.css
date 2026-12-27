@@ -25,3 +25,21 @@
   position:relative; flex:1; overflow:auto; overscroll-behavior:contain;
   padding:16px; scrollbar-width:thin; overflow-wrap:anywhere;
 }
+
+.pc-header {
+  display:flex; align-items:center; gap:4px; padding:16px;
+  background:linear-gradient(110deg,#22194d,#3e2986); color:white;
+}
+.pc-header div { flex:1 }
+.pc-header strong { font-size:16px; letter-spacing:-.4px }
+.pc-header small { display:block; color:#ddd6ff }
+.pc-avatar {
+  display:grid; place-items:center; position:relative; margin-right:8px;
+  font-size:24px; width:44px; height:44px; border-radius:50%; background:#dbd1ff; color:#251957;
+}
+.pc-avatar:after {
+  content:""; position:absolute; right:0; bottom:0; border:2px solid #251957;
+  width:13px; height:13px; background:#47e7b6; border-radius:50%;
+}
+.pc-header button { width:34px; height:36px; border-radius:11px; font-size:19px }
+.pc-header button:hover { background:#ffffff20 }
