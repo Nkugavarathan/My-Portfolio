@@ -68,3 +68,13 @@ function help(q) {
   if (/who are you|your name|what can you do|are you (a |an )?(bot|ai|human)|how do you work|privacy|^help$/.test(q))
     return reply("I’m " + name + "’s portfolio guide. I match questions to public information on this site, right in your browser. Try asking about a project, then ask for its stack or demo.", start)
 }
+
+function contact(q) {
+  if (/\b(cv|resume|curriculum vitae)\b/.test(q))
+    return reply("Here’s " + name + "’s résumé as a PDF.", ["Contact", "Experience"], [["Open résumé", cv]])
+  const social = Object.entries(profile.socials).filter(([key]) => contains(q, key))
+  if (social.length || /\b(contact|reach|phone|call|number|connect|socials?|message|hire|hiring|available|availability|opportunities|freelance)\b/.test(q))
+    return reply("You can reach **" + profile.name + "** by email or phone.\n\n" + profile.email + "\n" + profile.phone +
+      "\n\nFor current availability, please ask him directly.", ["Resume", "Work experience"],
+      social.length ? social : Object.entries(profile.socials))
+}
