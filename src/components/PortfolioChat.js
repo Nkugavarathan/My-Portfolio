@@ -141,13 +141,33 @@ export default function PortfolioChat() {
   const request = useRef(null)
   const busy = !!turns[turns.length - 1]?.pending
 
-  useEffect(() => () => request.current?.abort(), [])
+  useEffect(() => () => {
+    request.current?.abort()
+    request.current = null
+  }, [])
+
+  useEffect(() => {
+    const viewport = window.visualViewport
+    if (!open || !viewport) return
+    const panel = history.current.parentElement
+    function fitKeyboard() {
+      panel.style.setProperty("--pc-height", viewport.height + "px")
+      panel.style.setProperty("--pc-top", viewport.offsetTop + "px")
+    }
+    fitKeyboard()
+    viewport.addEventListener("resize", fitKeyboard)
+    viewport.addEventListener("scroll", fitKeyboard)
+    return () => {
+      viewport.removeEventListener("resize", fitKeyboard)
+      viewport.removeEventListener("scroll", fitKeyboard)
+    }
+  }, [open])
 
   useEffect(() => {
     if (!open) return
     const log = history.current
     log.scrollTop = turns.length ? log.lastElementChild.offsetTop - 12 : 0
-    input.current.focus({ preventScroll: true })
+    if (!window.matchMedia?.("(pointer: coarse)").matches) input.current.focus({ preventScroll: true })
   }, [turns, open, session])
 
   async function ask(question) {
