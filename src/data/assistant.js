@@ -49,3 +49,17 @@ function listing(list, label = "") {
     bullets(list.map(p => "**" + p.title + "** — " + p.subtitle)),
     list.map(p => p.title), [], list)
 }
+
+function smallTalk(q) {
+  if (/^(hi+|hey+|hello+|helo|hai|yo|hiya|good (morning|afternoon|evening)|vanakkam|ayubowan)( there| bot| friend| bro)?$/.test(q))
+    return reply("Hi! How are you? I can show you what " + name + " has built or walk you through his experience.", start)
+  if (/how (are you|r u|are u)|hows it going|whats up/.test(q))
+    return reply("I’m doing well, thanks for asking! How’s your day going?", start)
+  if (/^(im |i am |very |pretty )?(good|great|fine|doing well|awesome|well|cool|nice|happy)( thanks)?$/.test(q))
+    return reply("Glad to hear it! Want a quick tour of the portfolio?", ["About " + name, "Featured projects"])
+  if (/^(bad|not good|not great|im sad|rough day)$/.test(q))
+    return reply("Sorry it’s been a tough day. We can keep it simple if you like.", start)
+  if (/^(thanks|thank you|thx|ty|thank u|ok|okay)\b/.test(q) && q.split(" ").length <= 3)
+    return reply("You’re welcome! Anything else you’d like to explore?", start)
+  if (/^(bye|goodbye|see you|good night)\b/.test(q)) return reply("Thanks for visiting. Have a great day!")
+}
