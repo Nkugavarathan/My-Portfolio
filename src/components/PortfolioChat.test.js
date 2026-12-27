@@ -1,6 +1,7 @@
 import React, { act } from "react"
 import { createRoot } from "react-dom/client"
 import PortfolioChat from "./PortfolioChat"
+import { profile } from "../data/portfolio"
 
 test("launch, ask, expand, minimize, resume and clear", () => {
   global.IS_REACT_ACT_ENVIRONMENT = true
@@ -22,6 +23,17 @@ test("launch, ask, expand, minimize, resume and clear", () => {
     expect(host.textContent).toContain("ConstructFlow")
     click("New chat")
     expect(host.textContent).not.toContain("ConstructFlow")
+    act(() => host.querySelector(".pc-topics button:last-child").click())
+    expect(host.textContent).toContain("email me")
+    const links = Array.from(host.querySelectorAll(".pc-contact a"), a => a.href)
+    expect(links).toEqual([
+      "mailto:" + profile.email,
+      "tel:" + profile.phone.replace(/ /g, ""),
+      "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(profile.email),
+      profile.socials.whatsapp,
+    ])
+    click("Copy phone")
+    expect(window.getSelection().toString()).toBe(profile.phone)
   } finally {
     act(() => root.unmount())
     host.remove()

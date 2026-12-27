@@ -52,11 +52,11 @@ function listing(list, label = "") {
 
 function smallTalk(q) {
   if (/^(hi+|hey+|hello+|helo|hai|yo|hiya|good (morning|afternoon|evening)|vanakkam|ayubowan)( there| bot| friend| bro)?$/.test(q))
-    return reply("Hi! How are you? I can show you what " + name + " has built or walk you through his experience.", start)
+    return reply("Hi! How are you? I can show you what I’ve built or walk you through my experience.", start)
   if (/how (are you|r u|are u)|hows it going|whats up/.test(q))
     return reply("I’m doing well, thanks for asking! How’s your day going?", start)
   if (/^(im |i am |very |pretty )?(good|great|fine|doing well|awesome|well|cool|nice|happy)( thanks)?$/.test(q))
-    return reply("Glad to hear it! Want a quick tour of the portfolio?", ["About " + name, "Featured projects"])
+    return reply("Glad to hear it! Want a quick tour of my portfolio?", ["About " + name, "Featured projects"])
   if (/^(bad|not good|not great|im sad|rough day)$/.test(q))
     return reply("Sorry it’s been a tough day. We can keep it simple if you like.", start)
   if (/^(thanks|thank you|thx|ty|thank u|ok|okay)\b/.test(q) && q.split(" ").length <= 3)
@@ -71,17 +71,22 @@ function help(q) {
 
 function contact(q) {
   if (/\b(cv|resume|curriculum vitae)\b/.test(q))
-    return reply("Here’s " + name + "’s résumé as a PDF.", ["Contact", "Experience"], [["Open résumé", cv]])
-  const social = Object.entries(profile.socials).filter(([key]) => contains(q, key))
-  if (social.length || /\b(contact|reach|phone|call|number|connect|socials?|message|hire|hiring|available|availability|opportunities|freelance)\b/.test(q))
-    return reply("You can reach **" + profile.name + "** by email or phone.\n\n" + profile.email + "\n" + profile.phone +
-      "\n\nFor current availability, please ask him directly.", ["Resume", "Work experience"],
-      social.length ? social : Object.entries(profile.socials))
+    return reply("Here’s my résumé as a PDF.", ["Contact", "Experience"], [["Open résumé", cv]])
+  const networks = ["GitHub", "LinkedIn", "HackerRank", "Medium"]
+  const requested = networks.filter(label => contains(q, label))
+  if (requested.length || /\bsocials?\b/.test(q))
+    return reply("You can find me here.", ["Contact", "Résumé"],
+      (requested.length ? requested : networks).map(label => [label, profile.socials[label.toLowerCase()]]))
+  if (/\b(contact|reach|phone|mobile|call|number|gmail|e ?mail|mail|whats ?app|connect|message|hire|hiring|available|availability|opportunities|freelance)\b/.test(q))
+    return {
+      ...reply("You can email me, call me or send me a message on WhatsApp. I’d love to hear from you!", ["Social profiles", "Résumé", "Work experience"]),
+      contact: { email: profile.email, phone: profile.phone, whatsapp: profile.socials.whatsapp },
+    }
 }
 
 function work(q) {
   if (/fullstack/.test(q) && /experience|background|work|developer/.test(q))
-    return reply(name + " builds React and Next.js interfaces with Java/Spring Boot and MERN backends. During his internship at " + job.company + ", he built a booking engine and connected its frontend to ASP.NET Core APIs.\n\nFor a concrete example, CineBook combines React, Spring Boot, MySQL and Stripe.", ["CineBook", "Full Stack projects", "Internship"])
+    return reply("I build React and Next.js interfaces with Java/Spring Boot and MERN backends. During my internship at " + job.company + ", I built a booking engine and connected its frontend to ASP.NET Core APIs.\n\nFor CineBook, I combined React, Spring Boot, MySQL and Stripe.", ["CineBook", "Full Stack projects", "Internship"])
   if (/\b(experience|internship|intern|airentosoft|company|employment|employer|career|worked|work history|work)\b/.test(q))
     return reply(experience.map(j => "**" + j.role + "** at " + j.company + "\n" + j.period + " · " + j.duration +
       "\n\n" + bullets(j.points)).join("\n\n"), ["Full Stack projects", "Education", "Resume"])
@@ -91,7 +96,7 @@ function background(q) {
   if (/education|university|college|school|degree|study|studying|studies|academic|sabaragamuwa|hartley|undergraduate/.test(q))
     return reply(education.map(e => "**" + e.title + "**\n" + e.place + " · " + e.period).join("\n\n"), ["Certifications", "Achievements"])
   if (/location|based|where.*(from|live|located)|country|colombo/.test(q))
-    return reply(name + " is based in **" + profile.location + "**.", ["Contact", "Education"])
+    return reply("I’m based in **" + profile.location + "**.", ["Contact", "Education"])
 }
 
 function highlights(q) {
@@ -122,7 +127,7 @@ function technology(q) {
     .find(t => contains(q, t.replace(/ \d+$/, "")))
   if (tech) return listing(projects.filter(p => p.tech.includes(tech)), tech + " ")
   const skill = skills.flatMap(g => g.items).find(t => contains(q, t))
-  if (skill) return reply(name + " lists **" + skill + "** among his skills.", ["Skills", "Experience"])
+  if (skill) return reply("I use **" + skill + "**.", ["Skills", "Experience"])
 }
 
 function compare(list) {
@@ -178,5 +183,5 @@ export function answer(input, context = null) {
   if (info) return info
   if (/^(show |list |show me |what are |tell me about )?(all |more |your |his |the )*(projects?|portfolio|what have you built)$/.test(q))
     return listing(projects)
-  return reply("I couldn’t find that in " + name + "’s portfolio. Try a project name or a tool like Spring Boot. You can also contact him directly.", ["Featured projects", "Skills", "Contact"])
+  return reply("I couldn’t find that in my portfolio. Try a project name or a tool like Spring Boot. You can also contact me directly.", ["Featured projects", "Skills", "Contact"])
 }

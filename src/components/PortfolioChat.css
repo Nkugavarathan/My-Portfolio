@@ -13,6 +13,46 @@
   box-shadow:0 0 0 6px var(--bg-elev),0 0 0 9px var(--ring),0 12px 36px #26156669;
 }
 .pc-launch:hover { filter:brightness(1.12) }
+.pc .pc-launch { position:relative }
+@media (prefers-reduced-motion:no-preference) {
+  .pc-launch[aria-expanded=false]::after {
+    content:""; position:absolute; inset:-8px; border:3px solid var(--accent);
+    border-radius:50%; pointer-events:none; animation:pc-pulse 2.4s ease-out infinite;
+  }
+  @keyframes pc-pulse {
+    0% { opacity:0; transform:scale(.95) }
+    20% { opacity:.85 }
+    85%,100% { opacity:0; transform:scale(1.36) }
+  }
+}
+.pc-contact {
+  margin-top:14px; border:1px solid var(--border-strong); border-radius:18px;
+  padding:0 14px 14px; background:var(--tint);
+}
+.pc-detail { display:flex; align-items:center; gap:6px; padding:12px 0 }
+.pc-detail + .pc-detail { border-top:1px solid var(--border) }
+.pc-detail a {
+  flex:1; min-width:0; display:grid; grid-template-columns:36px minmax(0,1fr);
+  column-gap:10px; text-decoration:none;
+}
+.pc-detail a svg {
+  grid-row:span 2; color:var(--accent); background:var(--accent-soft);
+  padding:9px; width:36px; height:36px; border-radius:12px;
+}
+.pc-detail strong { font-size:12px; color:var(--text-soft) }
+.pc-detail span { user-select:all; font-weight:550 }
+.pc-detail a:hover span { text-decoration:underline }
+.pc-detail button { width:38px; height:40px; border-radius:10px; color:var(--accent); font-size:18px }
+.pc-detail button:hover { background:var(--accent-soft) }
+.pc-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px }
+.pc-actions a {
+  flex:1; gap:7px; background:var(--accent-strong); color:white; text-decoration:none;
+  font-size:14px; font-weight:600; padding:11px; border-radius:12px;
+}
+.pc-actions a:last-child { background:#087553 }
+.pc-actions svg { font-size:18px }
+.pc-actions a:hover { filter:brightness(1.1) }
+.pc-contact [role=status]:not(:empty) { margin-top:8px; color:var(--accent); font-size:13px }
 
 .pc-panel:not([hidden]) {
   position:absolute; right:0; bottom:80px; display:flex; flex-direction:column;

@@ -43,7 +43,7 @@ test("includes every credential link", () => {
 })
 
 test("uses public contact and CV links", () => {
-  expect(answer("Contact").text).toContain(profile.email)
+  expect(answer("Contact").contact.email).toBe(profile.email)
   expect(answer("Show me your résumé").links[0][1]).toMatch(/pdf/)
 })
 

@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from "react"
-import { FiArrowUp, FiArrowUpRight, FiBriefcase, FiChevronDown, FiCode, FiCpu, FiFileText, FiLayers, FiMail, FiMaximize2, FiMinimize2, FiPlus, FiX } from "react-icons/fi"
-import { RiRobot2Line } from "react-icons/ri"
+import {
+  FiArrowUp, FiArrowUpRight, FiBriefcase, FiCheck, FiChevronDown, FiCode, FiCopy, FiCpu,
+  FiFileText, FiLayers, FiMail, FiMaximize2, FiMinimize2, FiPhone, FiPlus, FiX,
+} from "react-icons/fi"
+import { RiRobot2Line, RiWhatsappLine } from "react-icons/ri"
 import { Rich } from "./ui"
 import { answer } from "../data/assistant"
 import { profile } from "../data/portfolio"
@@ -20,7 +23,7 @@ function Welcome({ ask }) {
     <div className="pc-welcome">
       <RiRobot2Line aria-hidden="true" />
       <h3>Hi! What would you like to know?</h3>
-      <p>Explore {profile.shortName}’s work, from the tools he uses to the problems he’s solved.</p>
+      <p>I’m {profile.shortName}. Ask me about my projects, the tools I use or how to get in touch.</p>
     </div>
     <div className="pc-topics">
       {topics.map(([Icon, label, question]) =>
@@ -29,12 +32,58 @@ function Welcome({ ask }) {
   </>
 }
 
+function ContactCard({ details: { email, phone, whatsapp } }) {
+  const [status, setStatus] = useState("")
+  useEffect(() => {
+    if (!status) return
+    const timer = setTimeout(() => setStatus(""), 3000)
+    return () => clearTimeout(timer)
+  }, [status])
+
+  async function copy(value, label, button) {
+    const target = button.previousElementSibling.querySelector("span")
+    try {
+      await navigator.clipboard.writeText(value)
+      setStatus(label + " copied")
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(target)
+      const selection = window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      setStatus("Text selected. Use Copy on your device.")
+    }
+  }
+
+  return <div className="pc-contact">
+    {[
+      [FiMail, "Email", email, "mailto:" + email],
+      [FiPhone, "Phone", phone, "tel:" + phone.replace(/[^+\d]/g, "")],
+    ].map(([Icon, label, value, href]) =>
+      <div className="pc-detail" key={label}>
+        <a href={href}><Icon /><strong>{label}</strong><span>{value}</span></a>
+        <button title={"Copy " + label.toLowerCase()} aria-label={"Copy " + label.toLowerCase()}
+          onClick={e => copy(value, label, e.currentTarget)}>
+          {status === label + " copied" ? <FiCheck /> : <FiCopy />}
+        </button>
+      </div>
+    )}
+    <div className="pc-actions">
+      <a href={"https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email)}
+        target="_blank" rel="noopener noreferrer"><FiMail /> Gmail</a>
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer"><RiWhatsappLine /> WhatsApp</a>
+    </div>
+    <div role="status">{status}</div>
+  </div>
+}
+
 function Turn({ turn, latest, ask }) {
   const { question, text, links, suggestions } = turn
   return <article className="pc-turn">
     <div className="pc-question">{question}</div>
     <div className="pc-author"><RiRobot2Line /> Portfolio guide</div>
     <div className="pc-answer"><Rich text={text} /></div>
+    {turn.contact && <ContactCard details={turn.contact} />}
     {links.length > 0 && <div className="pc-links">
       {links.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noopener noreferrer">
         {label}<FiArrowUpRight />
