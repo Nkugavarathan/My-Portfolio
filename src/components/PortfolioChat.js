@@ -28,3 +28,20 @@ function Welcome({ ask }) {
     </div>
   </>
 }
+
+function Turn({ turn, latest, ask }) {
+  const { question, text, links, suggestions } = turn
+  return <article className="pc-turn">
+    <div className="pc-question">{question}</div>
+    <div className="pc-author"><RiRobot2Line /> Portfolio guide</div>
+    <div className="pc-answer"><Rich text={text} /></div>
+    {links.length > 0 && <div className="pc-links">
+      {links.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noopener noreferrer">
+        {label}<FiArrowUpRight />
+      </a>)}
+    </div>}
+    {latest && <div className="pc-prompts">
+      {suggestions.map(prompt => <button key={prompt} onClick={() => ask(prompt)}>{prompt}</button>)}
+    </div>}
+  </article>
+}
