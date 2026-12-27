@@ -15,3 +15,16 @@ const bullets = items => items.map(s => "• " + s).join("\n")
 const name = profile.shortName
 const job = experience[0]
 const start = ["Java projects", "Work experience", "Show skills"]
+
+const aliases = {
+  CineBook: ["cine book", "movie booking", "cinema"],
+  "POS System": ["pos", "supermarket", "point of sale"],
+  ConstructFlow: ["construct flow", "construction"],
+  "AirportRide Lanka": ["airportride", "airport ride", "airport transfer"],
+  FitGenius: ["fit genius", "fitness tracker"],
+  "VARA Fashion": ["vara"],
+  "AI Career Coach": ["career coach"],
+  "Nellai Styles": ["nellai", "woocommerce"],
+}
+const namedProjects = q => projects.filter(p =>
+  [p.title, ...(aliases[p.title] || [])].some(t => contains(q, t)))
