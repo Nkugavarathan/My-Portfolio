@@ -10,3 +10,9 @@ test("grounding uses public project and career details without direct contact fi
   assert.match(instructions, /Airentosoft/)
   assert.doesNotMatch(instructions, /@gmail|wa\.me|https?:/)
 })
+
+test("only known project names reach the model", () => {
+  assert.deepEqual(readQuestion({ question: " Hi ", projects: ["CineBook", "fake"], history: "private" }),
+    { question: "Hi", currentProjects: ["CineBook"] })
+  for (const question of ["", " ", null, {}, "x".repeat(601)]) assert.equal(readQuestion({ question }), null)
+})
