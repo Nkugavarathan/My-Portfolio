@@ -142,3 +142,11 @@ function followUp(q, context) {
     return detail(context, q)
   }
 }
+
+function overview(q) {
+  if (/how many projects|stats|statistics|numbers/.test(q))
+    return reply(bullets(stats.map(s => s.value + " · " + s.label)) + "\n\n" + projects.length + " projects are listed here.", ["Projects"])
+  if (/about|introduce|who is|who s|profile|bio\b|summary|tell me about yourself|kugavarathan|strength|interest|why.*hire|background|role/.test(q))
+    return reply("**" + profile.name + "** · " + profile.role + "\n" + profile.location +
+      "\n\n" + [profile.tagline, ...profile.summary].join("\n\n"), start)
+}
