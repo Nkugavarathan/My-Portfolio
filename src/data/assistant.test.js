@@ -33,3 +33,7 @@ test("distinguishes missing and available demos", () => {
   expect(answer("demo", answer("POS").context).text).toContain("isn’t listed")
   expect(answer("demo", answer("CineBook").context).links.flat()).toContain(projects[0].demo)
 })
+
+test("compares project technologies", () => {
+  expect(answer("Compare CineBook and ConstructFlow").text).toContain("Shared tools**  Java, Spring Boot")
+})
