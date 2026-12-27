@@ -1,5 +1,37 @@
-import { answer } from "./assistant"
+import { answer, visitorQuestions, projectQuestions } from "./assistant"
 import { projects, certifications, profile } from "./portfolio"
+
+test.each(visitorQuestions)("answers $question and supports its shortcuts", topic => {
+  const result = answer(topic.question)
+  expect(result.text).toBe(topic.response)
+  for (const prompt of result.suggestions) {
+    expect(answer(prompt, result.context).text).not.toContain("couldn’t find")
+  }
+})
+
+test.each(projects)("can explore every $title follow-up", project => {
+  const initial = answer(project.title)
+  for (const topic of projectQuestions[project.title]) {
+    expect(initial.suggestions).toContain(topic.question)
+    const response = answer(topic.question, initial.context)
+    expect(response.text).toContain(topic.response)
+    expect(response.context).toBe(project)
+  }
+})
+
+test.each([
+  ["Hey who are u?", profile.name],
+  ["Why should we hire you?", "inventory"],
+  ["Which roles are you looking for?", "Full-Stack Developer"],
+  ["Show me ur skils", "Java"],
+  ["What is your experiance?", "Airentosoft"],
+  ["Can you explain your work in plain English?", "cinema"],
+  ["What did you do at Airentosoft?", "rental"],
+  ["How do you test your code?", "JUnit"],
+  ["How do you avoid double bookings in CineBook?", "10 minutes"],
+])("understands %s", (question, expected) => {
+  expect(answer(question).text).toContain(expected)
+})
 
 test.each(["Hi!", "hello", "heyyy", "Good morning"])("welcomes %s", input => {
   expect(answer(input).text).toContain("How are you")
@@ -27,6 +59,19 @@ test("continues from a filtered list", () => {
   const list = answer("Java projects")
   const result = answer("the second one", list.context)
   expect(answer("What stack did it use?", result.context).text).toContain("Bucket4j")
+})
+
+test("can leave a project discussion for personal questions", () => {
+  const { context } = answer("ConstructFlow")
+  expect(answer("What is your tech stack?", context).text).toContain("PHP")
+  expect(answer("What roles are you looking for?", context).text).toContain("Software Engineer")
+  expect(answer("How can I contact you?", context).contact.phone).toBe(profile.phone)
+  expect(answer("Show your resume", context).links[0][1]).toMatch(/pdf/)
+})
+
+test("narrows a list to projects with demos", () => {
+  const { context } = answer("Java projects")
+  expect(answer("Which ones have demos?", context).suggestions).toEqual(["CineBook", "FitGenius"])
 })
 
 test("distinguishes missing and available demos", () => {

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react"
 import {
   FiArrowUp, FiArrowUpRight, FiBriefcase, FiCheck, FiChevronDown, FiCode, FiCopy, FiCpu,
-  FiFileText, FiLayers, FiMail, FiMaximize2, FiMinimize2, FiPhone, FiPlus, FiX,
+  FiFileText, FiUser, FiMail, FiMaximize2, FiMinimize2, FiPhone, FiPlus, FiX,
 } from "react-icons/fi"
 import { RiRobot2Line, RiWhatsappLine } from "react-icons/ri"
 import { Rich } from "./ui"
@@ -11,7 +11,7 @@ import "./PortfolioChat.css"
 
 const topics = [
   [FiCode, "Java projects", "What Java projects have you built?"],
-  [FiLayers, "CineBook", "Tell me about CineBook"],
+  [FiUser, "About me", "Tell me about yourself"],
   [FiBriefcase, "Experience", "What is your full-stack experience?"],
   [FiCpu, "AI projects", "Show me AI projects"],
   [FiFileText, "Résumé", "Show me your résumé"],
