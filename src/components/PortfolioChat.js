@@ -6,6 +6,7 @@ import {
 import { RiRobot2Line, RiWhatsappLine } from "react-icons/ri"
 import { Rich } from "./ui"
 import { answer } from "../data/assistant"
+import { askGemini } from "../data/askGemini"
 import { profile } from "../data/portfolio"
 import "./PortfolioChat.css"
 
@@ -81,7 +82,7 @@ function Turn({ turn, latest, ask }) {
   const { question, text, links, suggestions } = turn
   return <article className="pc-turn">
     <div className="pc-question">{question}</div>
-    <div className="pc-author"><RiRobot2Line /> Portfolio guide</div>
+    <div className="pc-author"><RiRobot2Line /> {turn.generated ? "Gemini · AI response" : "Portfolio guide"}</div>
     <div className="pc-answer"><Rich text={text} /></div>
     {turn.contact && <ContactCard details={turn.contact} />}
     {links.length > 0 && <div className="pc-links">
@@ -98,7 +99,7 @@ function Turn({ turn, latest, ask }) {
 function Header({ expanded, toggle, reset, close }) {
   return <header className="pc-header">
     <span className="pc-avatar"><RiRobot2Line /></span>
-    <div><strong>Ask My Portfolio</strong><small>Local guide · Ready to chat</small></div>
+    <div><strong>Ask My Portfolio</strong><small>Portfolio guide · Ready to chat</small></div>
     <button aria-label="New chat" title="New chat" onClick={reset}><FiPlus /></button>
     <button aria-label={expanded ? "Restore size" : "Expand chat"} onClick={toggle}>
       {expanded ? <FiMinimize2 /> : <FiMaximize2 />}
@@ -107,11 +108,11 @@ function Header({ expanded, toggle, reset, close }) {
   </header>
 }
 
-function Composer({ input, ask }) {
+function Composer({ input, ask, busy }) {
   const [draft, setDraft] = useState("")
   function send(e) {
     e.preventDefault()
-    if (!draft.trim()) return
+    if (busy || !draft.trim()) return
     ask(draft.trim())
     setDraft("")
   }
@@ -123,9 +124,9 @@ function Composer({ input, ask }) {
         onKeyDown={e => {
           if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) send(e)
         }} />
-      <button aria-label="Send message" disabled={!draft.trim()}><FiArrowUp /></button>
+      <button aria-label="Send message" disabled={busy || !draft.trim()}><FiArrowUp /></button>
     </form>
-    <small>Public portfolio data · Messages stay in this tab</small>
+    <small>Unmatched questions and project titles may go to Gemini. Avoid private details.</small>
   </div>
 }
 
@@ -137,6 +138,10 @@ export default function PortfolioChat() {
   const launcher = useRef(null)
   const input = useRef(null)
   const history = useRef(null)
+  const request = useRef(null)
+  const busy = !!turns[turns.length - 1]?.pending
+
+  useEffect(() => () => request.current?.abort(), [])
 
   useEffect(() => {
     if (!open) return
@@ -145,8 +150,36 @@ export default function PortfolioChat() {
     input.current.focus({ preventScroll: true })
   }, [turns, open, session])
 
-  function ask(question) {
-    setTurns(previous => [...previous, { question, ...answer(question, previous[previous.length - 1]?.context) }])
+  async function ask(question) {
+    if (request.current) return
+    const context = turns[turns.length - 1]?.context
+    const local = answer(question, context)
+    if (!local.needsGemini) {
+      setTurns(previous => [...previous, { question, ...local }])
+      return
+    }
+    const controller = new AbortController()
+    request.current = controller
+    const timeout = setTimeout(() => controller.abort(), 20000)
+    const pending = { question, pending: true, text: "Checking my portfolio with Gemini…", links: [], suggestions: [] }
+    setTurns(previous => [...previous, pending])
+    let result
+    try {
+      result = await askGemini(question, context, controller.signal)
+    } catch {
+      result = { ...local, text: "Gemini is unavailable right now. " + local.text }
+    } finally {
+      clearTimeout(timeout)
+    }
+    if (request.current !== controller) return
+    request.current = null
+    setTurns(previous => previous.map(turn => turn === pending ? { question, ...result } : turn))
+  }
+  function reset() {
+    request.current?.abort()
+    request.current = null
+    setTurns([])
+    setSession(session + 1)
   }
   function close() {
     setOpen(false)
@@ -162,12 +195,12 @@ export default function PortfolioChat() {
     <section hidden={!open} className={"pc-panel" + (expanded ? " pc-wide" : "")}
       role="dialog" aria-label="Ask My Portfolio">
       <Header expanded={expanded} toggle={() => setExpanded(!expanded)}
-        reset={() => { setTurns([]); setSession(session + 1) }} close={close} />
+        reset={reset} close={close} />
       <div className="pc-log" ref={history} role="log" aria-label="Conversation" tabIndex={0}>
         {!turns.length && <Welcome ask={ask} />}
         {turns.map((turn, i) => <Turn key={i} turn={turn} latest={i === turns.length - 1} ask={ask} />)}
       </div>
-      <Composer key={session} input={input} ask={ask} />
+      <Composer key={session} input={input} ask={ask} busy={busy} />
     </section>
   </div>
 }
