@@ -52,3 +52,13 @@
 .pc-welcome svg { font-size:42px; padding:8px; background:#ede7ff; border-radius:14px; color:#473294 }
 .pc-welcome h3 { font-size:21px; letter-spacing:-.65px; line-height:1.25; margin:12px 0 6px; color:white }
 .pc-welcome p { margin:0; font-size:14px; line-height:1.5; color:#eeeaff }
+
+.pc-topics { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px }
+.pc-topics button {
+  justify-content:flex-start; text-align:left; gap:9px; padding:12px;
+  background:var(--tint); border:1px solid var(--border-strong); border-radius:15px; font-weight:600;
+}
+.pc-topics svg { font-size:32px; padding:7px; color:var(--accent); background:var(--accent-soft); border-radius:11px }
+.pc-topics button:hover, .pc-prompts button:hover, .pc-links a:hover {
+  background:var(--accent-soft); border-color:var(--accent);
+}
