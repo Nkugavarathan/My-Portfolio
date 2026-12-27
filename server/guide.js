@@ -27,3 +27,14 @@ exports.instructions = [
   "Use under 120 words, short paragraphs, optional **bold**, no tables or headings.",
   JSON.stringify(facts),
 ].join("\n")
+
+exports.readQuestion = body => {
+  if (typeof body?.question !== "string") return null
+  const question = body.question.trim()
+  if (!question || question.length > 600) return null
+  const titles = Array.isArray(body.projects) ? body.projects.slice(0, projects.length) : []
+  return {
+    question,
+    currentProjects: projects.map(p => p.title).filter(title => titles.includes(title)),
+  }
+}
