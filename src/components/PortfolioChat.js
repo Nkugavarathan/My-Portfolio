@@ -57,3 +57,25 @@ function Header({ expanded, toggle, reset, close }) {
     <button aria-label="Minimize chat" onClick={close}><FiChevronDown /></button>
   </header>
 }
+
+function Composer({ input, ask }) {
+  const [draft, setDraft] = useState("")
+  function send(e) {
+    e.preventDefault()
+    if (!draft.trim()) return
+    ask(draft.trim())
+    setDraft("")
+  }
+  return <div className="pc-bottom">
+    <form onSubmit={send}>
+      <textarea ref={input} rows={1} maxLength={600} aria-label="Message portfolio guide"
+        placeholder="Ask about a project, skill or role…" value={draft}
+        onChange={e => setDraft(e.target.value)}
+        onKeyDown={e => {
+          if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) send(e)
+        }} />
+      <button aria-label="Send message" disabled={!draft.trim()}><FiArrowUp /></button>
+    </form>
+    <small>Public portfolio data · Messages stay in this tab</small>
+  </div>
+}
