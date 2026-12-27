@@ -93,3 +93,22 @@
 .pc-bottom textarea::placeholder, .pc-bottom small { color:var(--text-soft) }
 .pc-bottom button { background:var(--accent-strong); color:white; border-radius:50%; font-size:21px; width:38px; height:38px }
 .pc-bottom button:disabled { background:var(--accent-soft); color:var(--text-soft); cursor:default }
+
+@media (max-width:540px), (max-height:520px) {
+  .pc { right:18px; bottom:calc(18px + env(safe-area-inset-bottom)) }
+  .pc .pc-launch { width:50px; height:50px }
+  .pc-panel:not([hidden]) {
+    position:fixed; bottom:6px; right:6px; width:calc(100vw - 12px);
+    height:min(640px, calc(100dvh - 12px)); border-radius:20px;
+  }
+  .pc-panel.pc-wide { height:calc(100dvh - 12px) }
+  .pc-header { padding:10px; gap:1px }
+  .pc-log { padding:12px }
+  .pc-bottom { padding:8px 10px max(8px,env(safe-area-inset-bottom)) }
+  .pc-bottom textarea { font-size:16px }
+  .pc-topics button { font-size:13px; padding:9px 6px; gap:6px }
+}
+@media (max-width:360px) {
+  .pc-avatar { display:none }
+  .pc-topics { grid-template-columns:1fr }
+}
