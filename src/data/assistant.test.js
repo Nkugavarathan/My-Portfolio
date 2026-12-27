@@ -51,3 +51,9 @@ test.each([["education", "Sabaragamuwa"], ["leadership", "Cricket"], ["achieveme
   ["skills", "Docker"], ["practices", "MVC"], ["experience", "WordPress"]])("answers %s", (q, term) => {
   expect(answer(q).text).toContain(term)
 })
+
+test("does not guess private details", () => {
+  const result = answer("What is his salary?")
+  expect(result.text).toContain("couldn’t find")
+  expect(result.suggestions).toContain("Contact")
+})
