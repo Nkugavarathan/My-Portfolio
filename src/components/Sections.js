@@ -1,4 +1,5 @@
 import React, { useState } from "react"
+import { categories, byCategory } from "../data/catalog"
 import GitHubCalendar from "react-github-calendar"
 import {
   FiArrowUpRight,
@@ -120,9 +121,11 @@ function ProjectLinks({ project }) {
 
 export function Projects() {
   const [showAll, setShowAll] = useState(false)
-  const featured = projects.filter((p) => p.featured)
-  const others = projects.filter((p) => !p.featured)
-  const visibleOthers = showAll ? others : others.slice(0, 3)
+  const [category, setCategory] = useState("All")
+  const selected = category === "All" ? projects : byCategory(category)
+  const featured = selected.filter(p => p.featured)
+  const others = selected.filter(p => !p.featured)
+  const visibleOthers = showAll || category !== "All" ? others : others.slice(0, 3)
 
   return (
     <Section
@@ -131,7 +134,15 @@ export function Projects() {
       title="Selected projects"
       intro="Systems I designed and built end to end. Each one is built around a real engineering problem: concurrency, payments, permissions or live data."
     >
-      <div className="featured-grid">
+      <div className="project-filters" role="group" aria-label="Filter projects">
+        {categories.map(label => (
+          <button key={label} aria-pressed={label === category}
+            onClick={() => { setCategory(label); setShowAll(false) }}>
+            {label} <small>{byCategory(label).length}</small>
+          </button>
+        ))}
+      </div>
+      {featured.length > 0 && <div className="featured-grid">
         {featured.map((p, i) => (
           <Reveal key={p.title} delay={(i % 2) * 0.08} className="card project-card featured">
             <div className="project-top">
@@ -158,11 +169,11 @@ export function Projects() {
             </div>
           </Reveal>
         ))}
-      </div>
+      </div>}
 
-      <Reveal className="subhead">
+      {featured.length > 0 && others.length > 0 && <Reveal className="subhead">
         <h3>More projects</h3>
-      </Reveal>
+      </Reveal>}
       <div className="mini-grid">
         {visibleOthers.map((p) => (
           <Reveal key={p.title} className="card project-card mini">
@@ -180,10 +191,10 @@ export function Projects() {
           </Reveal>
         ))}
       </div>
-      {others.length > 3 && (
+      {category === "All" && others.length > 3 && (
         <div className="center">
           <button className="btn btn-secondary" onClick={() => setShowAll((v) => !v)}>
-            {showAll ? "Show less" : `Show all ${others.length} projects`}
+            {showAll ? "Show less" : `Show all ${projects.length} projects`}
             <FiChevronDown
               aria-hidden="true"
               style={{ transform: showAll ? "rotate(180deg)" : "none", transition: "transform .3s" }}
