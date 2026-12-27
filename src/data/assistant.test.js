@@ -57,3 +57,7 @@ test("does not guess private details", () => {
   expect(result.text).toContain("couldn’t find")
   expect(result.suggestions).toContain("Contact")
 })
+
+test.each(["Tell me about your projects", "What projects have you worked on?"])("lists work for %s", q => {
+  expect(answer(q).suggestions).toEqual(projects.map(p => p.title))
+})
