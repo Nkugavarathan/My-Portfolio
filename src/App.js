@@ -1,5 +1,6 @@
 import React from "react"
 import Navbar from "./components/Navbar"
+import PortfolioChat from "./components/PortfolioChat"
 import Hero from "./components/Hero"
 import { About, Experience, Projects, Skills, Highlights } from "./components/Sections"
 import { Contact, Footer } from "./components/Contact"
@@ -21,6 +22,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <PortfolioChat />
     </ThemeProvider>
   )
 }
