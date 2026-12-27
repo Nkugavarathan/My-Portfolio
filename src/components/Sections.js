@@ -219,7 +219,7 @@ const stackRows = [
 
 const orbitTracks = [
   ["Jira", "n8n", "Jest", "Redux Toolkit", "Swagger", "Vercel"],
-  ["Java", "Spring Boot", ".NET Core", "React", "Next.js", "Node.js", "Express.js", "PHP"],
+  ["Java", "Spring Boot", ".NET Core", "React", "Next.js", "AWS", "Node.js", "Express.js", "PHP"],
   ["MySQL", "Git", "PostgreSQL", "Tailwind CSS", "MongoDB", "JavaScript", "Docker",
     "Figma", "GitHub", "JUnit 5", "Playwright", "Postman", "WordPress", "Spring Security"],
 ]

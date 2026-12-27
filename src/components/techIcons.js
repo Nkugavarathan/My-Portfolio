@@ -1,4 +1,4 @@
-import { FaJava } from "react-icons/fa"
+import { FaAws, FaJava } from "react-icons/fa"
 import {
   SiDotnet,
   SiSpringboot,
@@ -79,6 +79,7 @@ export const techIcons = {
   Docker: [SiDocker, "#2496ed"],
   Git: [SiGit, "#f05032"],
   GitHub: [SiGithub, "var(--text)"],
+  AWS: [FaAws, "#ff9900"],
   Vercel: [SiVercel, "var(--text)"],
   "IntelliJ IDEA": [SiIntellijidea, "#fe315d"],
   "VS Code": [SiVisualstudiocode, "#007acc"],
