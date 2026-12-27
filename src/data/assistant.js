@@ -157,3 +157,20 @@ function feature(q) {
   const matches = projects.filter(p => terms.some(t => contains(clean([p.subtitle, p.description, p.highlight].join(" ")), t)))
   if (matches.length) return listing(matches)
 }
+
+export function answer(input, context = null) {
+  const q = clean(input)
+  const named = namedProjects(q)
+  if (named.length > 1) return compare(named)
+  if (named.length === 1) return detail(named[0], q)
+  const direct = smallTalk(q) || help(q) || highlights(q) || followUp(q, context) || background(q)
+  if (direct) return direct
+  if (/why.*hire|how many projects/.test(q)) return overview(q)
+  if (/\b(featured|best|top)\b/.test(q)) return listing(projects.filter(p => p.featured), "featured ")
+  if (/\b(demos?|videos?|live sites?)\b/.test(q)) return listing(projects.filter(p => /live/.test(q) ? p.live : p.demo))
+  const info = contact(q) || work(q) || technology(q) || expertise(q) || overview(q) || feature(q)
+  if (info) return info
+  if (/^(show |list |show me |what are |tell me about )?(all |more |your |his |the )*(projects?|portfolio|what have you built)$/.test(q))
+    return listing(projects)
+  return reply("I couldn’t find that in " + name + "’s portfolio. Try a project name or a tool like Spring Boot. You can also contact him directly.", ["Featured projects", "Skills", "Contact"])
+}
