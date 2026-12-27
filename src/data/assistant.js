@@ -124,3 +124,10 @@ function technology(q) {
   const skill = skills.flatMap(g => g.items).find(t => contains(q, t))
   if (skill) return reply(name + " lists **" + skill + "** among his skills.", ["Skills", "Experience"])
 }
+
+function compare(list) {
+  const common = list[0].tech.filter(t => list.every(p => p.tech.includes(t)))
+  return reply(list.map(p => "**" + p.title + "** · " + p.subtitle + "\n" + (p.highlight || p.description) +
+    "\n" + p.tech.join(", ")).join("\n\n") + (common.length ? "\n\n**Shared tools**  " + common.join(", ") : ""),
+    list.map(p => p.title), [], list)
+}
