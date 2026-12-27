@@ -198,6 +198,16 @@ export const leadership = [
 
 export const certifications = [
   {
+    name: "AWS Cloud Practitioner Essentials",
+    issuer: "Amazon Web Services (AWS)",
+    url: `${process.env.PUBLIC_URL}/certificates/aws-cloud-practitioner-essentials.pdf`,
+  },
+  {
+    name: "AWS Compute Services Overview",
+    issuer: "Amazon Web Services (AWS)",
+    url: `${process.env.PUBLIC_URL}/certificates/aws-compute-services-overview.pdf`,
+  },
+  {
     name: "Fundamentals of Java Programming",
     issuer: "Coursera",
     url: "https://www.coursera.org/account/accomplishments/verify/L4T9FGZ3RXPT",
