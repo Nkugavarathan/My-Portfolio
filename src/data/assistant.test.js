@@ -46,3 +46,8 @@ test("uses public contact and CV links", () => {
   expect(answer("Contact").text).toContain(profile.email)
   expect(answer("Show me your résumé").links[0][1]).toMatch(/pdf/)
 })
+
+test.each([["education", "Sabaragamuwa"], ["leadership", "Cricket"], ["achievements", "HackX"],
+  ["skills", "Docker"], ["practices", "MVC"], ["experience", "WordPress"]])("answers %s", (q, term) => {
+  expect(answer(q).text).toContain(term)
+})
