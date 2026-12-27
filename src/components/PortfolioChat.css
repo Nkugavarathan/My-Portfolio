@@ -134,18 +134,30 @@
 .pc-bottom button { background:var(--accent-strong); color:white; border-radius:50%; font-size:21px; width:38px; height:38px }
 .pc-bottom button:disabled { background:var(--accent-soft); color:var(--text-soft); cursor:default }
 
-@media (max-width:640px), (max-height:520px) {
+@media (max-width:768px), (max-height:520px), (pointer:coarse) and (max-width:1024px) {
   .pc { right:18px; bottom:calc(18px + env(safe-area-inset-bottom)) }
   .pc .pc-launch { width:50px; height:50px }
+  /* Cover the page behind Safari's translucent toolbar even when the keyboard shrinks the panel. */
+  .pc:has(.pc-panel:not([hidden])) {
+    inset:0; height:100vh; height:100lvh; background:var(--bg-elev);
+  }
+  .pc .pc-launch[aria-expanded=true] { display:none }
   .pc-panel:not([hidden]) {
     position:fixed; inset:var(--pc-top, 0) 0 auto; width:100%;
     height:100vh; height:var(--pc-height, 100dvh); border:0; border-radius:0;
+    box-shadow:none;
   }
   .pc-header button:nth-last-child(2) { display:none }
-  body:has(.pc-panel:not([hidden])) { overflow:hidden }
+  html:has(.pc-panel:not([hidden])), body:has(.pc-panel:not([hidden])) {
+    overflow:hidden; overscroll-behavior:none;
+  }
   .pc-header { padding:max(10px, env(safe-area-inset-top)) 12px 10px; gap:4px }
   .pc-log { padding:12px }
   .pc-bottom { padding:8px 10px max(8px,env(safe-area-inset-bottom)) }
+  .pc-panel > * {
+    padding-left:max(12px,env(safe-area-inset-left));
+    padding-right:max(12px,env(safe-area-inset-right));
+  }
   .pc-bottom textarea { font-size:16px }
   .pc-topics button { font-size:13px; padding:9px 6px; gap:6px }
 }

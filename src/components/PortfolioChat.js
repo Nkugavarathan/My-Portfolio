@@ -203,7 +203,7 @@ export default function PortfolioChat() {
   }
   function close() {
     setOpen(false)
-    launcher.current.focus()
+    requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }))
   }
 
   return <div className="pc" onKeyDown={e => { if (e.key === "Escape") close() }}>
