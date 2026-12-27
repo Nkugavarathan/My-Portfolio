@@ -41,3 +41,8 @@ test("compares project technologies", () => {
 test("includes every credential link", () => {
   expect(answer("Certifications").links.map(pair => pair[1])).toEqual(certifications.map(c => c.url))
 })
+
+test("uses public contact and CV links", () => {
+  expect(answer("Contact").text).toContain(profile.email)
+  expect(answer("Show me your résumé").links[0][1]).toMatch(/pdf/)
+})
