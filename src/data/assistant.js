@@ -150,3 +150,10 @@ function overview(q) {
     return reply("**" + profile.name + "** · " + profile.role + "\n" + profile.location +
       "\n\n" + [profile.tagline, ...profile.summary].join("\n\n"), start)
 }
+
+function feature(q) {
+  const terms = q.split(" ").filter(w => w.length >= 5 &&
+    !/^(which|where|about|projects?|portfolio|experience|using|built|their|there|these|those|works|would|could|please|skills|other|software|developer|engineering|technologies)$/.test(w))
+  const matches = projects.filter(p => terms.some(t => contains(clean([p.subtitle, p.description, p.highlight].join(" ")), t)))
+  if (matches.length) return listing(matches)
+}
