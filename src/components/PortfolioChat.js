@@ -45,3 +45,15 @@ function Turn({ turn, latest, ask }) {
     </div>}
   </article>
 }
+
+function Header({ expanded, toggle, reset, close }) {
+  return <header className="pc-header">
+    <span className="pc-avatar"><RiRobot2Line /></span>
+    <div><strong>Ask My Portfolio</strong><small>Local guide · Ready to chat</small></div>
+    <button aria-label="New chat" title="New chat" onClick={reset}><FiPlus /></button>
+    <button aria-label={expanded ? "Restore size" : "Expand chat"} onClick={toggle}>
+      {expanded ? <FiMinimize2 /> : <FiMaximize2 />}
+    </button>
+    <button aria-label="Minimize chat" onClick={close}><FiChevronDown /></button>
+  </header>
+}
