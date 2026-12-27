@@ -9,3 +9,21 @@ function extractText(result) {
 }
 
 exports.extractText = extractText
+
+exports.generate = async (input, key) => {
+  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    signal: AbortSignal.timeout(15000),
+    body: JSON.stringify({
+      model: process.env.GEMINI_MODEL || "gemini-4-hydrogen",
+      system_instruction: instructions,
+      input: JSON.stringify(input),
+      store: false,
+    }),
+  })
+  if (!response.ok) throw new Error("Gemini HTTP " + response.status)
+  const text = extractText(await response.json())
+  if (!text) throw new Error("Missing answer")
+  return text
+}
