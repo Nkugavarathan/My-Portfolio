@@ -43,3 +43,12 @@
 }
 .pc-header button { width:34px; height:36px; border-radius:11px; font-size:19px }
 .pc-header button:hover { background:#ffffff20 }
+
+.pc-welcome {
+  padding:22px; border-radius:20px; color:white;
+  background:radial-gradient(circle at 96% 3%,#ffffff16 0 19%,transparent 19.3% 28%,#ffffff12 28.3% 28.6%,transparent 29%),
+    linear-gradient(125deg,#4932a9,#7052db 75%,#7350c0);
+}
+.pc-welcome svg { font-size:42px; padding:8px; background:#ede7ff; border-radius:14px; color:#473294 }
+.pc-welcome h3 { font-size:21px; letter-spacing:-.65px; line-height:1.25; margin:12px 0 6px; color:white }
+.pc-welcome p { margin:0; font-size:14px; line-height:1.5; color:#eeeaff }
