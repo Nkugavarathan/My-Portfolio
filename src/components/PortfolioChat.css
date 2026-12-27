@@ -79,3 +79,17 @@
 }
 .pc-links a { background:var(--accent-soft); border-radius:10px }
 .pc-links svg { flex:none }
+
+.pc-bottom { border-top:1px solid var(--border); padding:12px 14px; text-align:center }
+.pc-bottom form {
+  display:flex; align-items:center; gap:6px; padding:6px 6px 6px 16px;
+  border-radius:26px; border:1px solid var(--border-strong); margin-bottom:6px;
+}
+.pc-bottom form:focus-within { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft) }
+.pc-bottom textarea {
+  flex:1; min-width:0; resize:none; background:none; border:0; outline:0; color:var(--text);
+  font:15px/1.5 var(--font); field-sizing:content; max-height:90px;
+}
+.pc-bottom textarea::placeholder, .pc-bottom small { color:var(--text-soft) }
+.pc-bottom button { background:var(--accent-strong); color:white; border-radius:50%; font-size:21px; width:38px; height:38px }
+.pc-bottom button:disabled { background:var(--accent-soft); color:var(--text-soft); cursor:default }
