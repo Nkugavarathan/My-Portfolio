@@ -52,3 +52,18 @@ test("rejects invalid requests before reaching Gemini", async () => {
   assert.equal((await request({ body: {} })).code, 400)
   assert.equal((await request()).code, 503)
 })
+
+test("sends grounded non-stored request to Gemini", async t => {
+  process.env.GEMINI_API_KEY = "mock"
+  process.env.GEMINI_MODEL = "gemini-4-hydrogen"
+  t.mock.method(global, "fetch", async (url, options) => {
+    assert.equal(url, "https://generativelanguage.googleapis.com/v1beta/interactions")
+    const body = JSON.parse(options.body)
+    assert.equal(options.headers["x-goog-api-key"], "mock")
+    assert.equal(body.model, "gemini-4-hydrogen")
+    assert.equal(body.store, false)
+    assert.equal(body.system_instruction, instructions)
+    return { ok: true, json: async () => ({ outputs: [{ type: "text", text: "My experience" }] }) }
+  })
+  assert.deepEqual((await request()).body, { text: "My experience" })
+})
